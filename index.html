@@ -540,15 +540,32 @@
        ========================================== */
     .rules-stack { display: flex; flex-direction: column; gap: 8px; }
     .rule-card {
+      display: block;
       background: #f8fafc;
       border: 1px solid var(--border-light);
       border-left: 4px solid var(--primary);
       border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.77rem;
-      line-height: 1.5;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.65;
     }
-    .rule-card strong { display: block; color: var(--primary-dark); font-size: 0.8rem; margin-bottom: 2px; }
+    .rule-title {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .rule-body {
+      display: block;
+      line-height: 1.75;
+      color: var(--text-sub);
+    }
+    .rule-body strong {
+      display: inline;
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
 
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border-light); }
     .cheat-table { width: 100%; min-width: 470px; border-collapse: collapse; font-size: 0.72rem; line-height: 1.44; background: var(--card); }
@@ -720,11 +737,37 @@
         <div class="section-card" style="padding:12px;">
           <p class="section-title">① 国試の5大鉄則カード</p>
           <div class="rules-stack">
-            <div class="rule-card"><strong>① 12脳神経の順番と語呂合わせ</strong>「<strong>嗅</strong>いで<strong>視</strong>る<strong>動</strong>く<strong>車</strong>の<strong>三</strong><strong>外</strong><strong>顔</strong>、<strong>内</strong><strong>舌</strong><strong>迷</strong>う<strong>副</strong><strong>舌下</strong>」<br>起始：大脳(Ⅰ・Ⅱ)／中脳(Ⅲ・Ⅳ)／橋(Ⅴ・Ⅵ・Ⅶ・Ⅷ)／延髄(Ⅸ・Ⅹ・Ⅺ・Ⅻ)</div>
-            <div class="rule-card"><strong>② 副交感神経を含む4つの脳神経＝「港（みなとく）」</strong><strong>Ⅲ動眼・Ⅶ顔面・Ⅸ舌咽・Ⅹ迷走</strong>の4つだけ！（三叉Ⅴは含まない！）</div>
-            <div class="rule-card"><strong>③ 舌の神経支配（超頻出ひっかけ）</strong>前2/3：一般知覚＝<strong>Ⅴ三叉(下顎)</strong>・味覚＝<strong>Ⅶ顔面(鼓索)</strong> ／ 後1/3：知覚・味覚とも<strong>Ⅸ舌咽</strong> ／ 運動＝<strong>Ⅻ舌下</strong>（麻痺で<strong>患側</strong>へ偏位！）</div>
-            <div class="rule-card"><strong>④ 外眼筋の支配＝「SO4・LR6」</strong><strong>上斜筋(SO)＝Ⅳ滑車</strong>（脳幹背側から出る唯一の脳神経）、<strong>外側直筋(LR)＝Ⅵ外転</strong>、残り4筋＋上眼瞼挙筋＝<strong>Ⅲ動眼</strong>。</div>
-            <div class="rule-card"><strong>⑤ 中心溝の前後＝「前が運動・後が感覚」</strong>中心前回＝<strong>4野（一次運動野）</strong>、中心後回＝<strong>3・1・2野（一次体性感覚野）</strong>。前頭葉44・45野＝ブローカ野、側頭葉22野＝ウェルニッケ野。</div>
+            <div class="rule-card">
+              <div class="rule-title">① 12脳神経の順番と語呂合わせ</div>
+              <div class="rule-body">
+                「<strong>嗅</strong>いで<strong>視</strong>る<strong>動</strong>く<strong>車</strong>の<strong>三外顔</strong>、<strong>内舌迷</strong>う<strong>副舌下</strong>」<br>
+                起始：大脳(Ⅰ・Ⅱ)／中脳(Ⅲ・Ⅳ)／橋(Ⅴ・Ⅵ・Ⅶ・Ⅷ)／延髄(Ⅸ・Ⅹ・Ⅺ・Ⅻ)
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">② 副交感神経を含む4つの脳神経＝「港（みなとく）」</div>
+              <div class="rule-body">
+                <strong>Ⅲ動眼・Ⅶ顔面・Ⅸ舌咽・Ⅹ迷走</strong>の4つだけ！（三叉Ⅴは含まない！）
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">③ 舌の神経支配（超頻出ひっかけ）</div>
+              <div class="rule-body">
+                前2/3：一般知覚＝<strong>Ⅴ三叉(下顎)</strong>・味覚＝<strong>Ⅶ顔面(鼓索)</strong> ／ 後1/3：知覚・味覚とも<strong>Ⅸ舌咽</strong> ／ 運動＝<strong>Ⅻ舌下</strong>（麻痺で<strong>患側</strong>へ偏位！）
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">④ 外眼筋の支配＝「SO4・LR6」</div>
+              <div class="rule-body">
+                <strong>上斜筋(SO)＝Ⅳ滑車</strong>（脳幹背側から出る唯一の脳神経）、<strong>外側直筋(LR)＝Ⅵ外転</strong>、残り4筋＋上眼瞼挙筋＝<strong>Ⅲ動眼</strong>。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">⑤ 中心溝の前後＝「前が運動・後が感覚」</div>
+              <div class="rule-body">
+                中心前回＝<strong>4野（一次運動野）</strong>、中心後回＝<strong>3・1・2野（一次体性感覚野）</strong>。前頭葉44・45野＝<strong>ブローカ野</strong>、側頭葉22野＝<strong>ウェルニッケ野</strong>。
+              </div>
+            </div>
           </div>
         </div>
 
