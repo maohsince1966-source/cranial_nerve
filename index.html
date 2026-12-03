@@ -3,35 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>脳神経12対 マスター</title>
+  <title>🧠 脳神経・大脳機能局在マスター（図解＆図クイズ付き）</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-light: #eff6ff;
-      --primary-border: #bfdbfe;
-      --success: #16a34a;
-      --success-light: #dcfce7;
-      --danger: #dc2626;
-      --danger-light: #fee2e2;
-      --warning: #d97706;
-      --warning-light: #fef3c7;
-      --purple: #7c3aed;
-      --purple-light: #f5f3ff;
-      --purple-border: #ddd6fe;
-      --teal: #0d9488;
-      --teal-light: #f0fdfa;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
+      --text-sub: #334155;
       --muted: #64748b;
       --border: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      /* テーマ：ティール〜ブルー／インディゴ */
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #f0f9ff;
+      --primary-border: #bae6fd;
+
+      --indigo: #4f46e5;
+      --indigo-light: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      /* ステータス */
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning: #ea580c;
+      --warning-light: #fff7ed;
+      --warning-border: #fdba74;
+
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -43,10 +58,10 @@
     }
 
     .container {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       min-height: 100vh;
-      padding: 16px;
+      padding: 12px 12px 22px;
       display: flex;
       flex-direction: column;
     }
@@ -54,116 +69,83 @@
     /* ==========================================
        ヘッダー
        ========================================== */
-    header {
+    .hero-header {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
       gap: 8px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
     }
 
-    .header-title-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin: 0;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-
-    .header-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    h1 { font-size: 1.12rem; font-weight: 900; margin: 0; letter-spacing: -0.02em; }
+    .header-sub { font-size: 0.68rem; opacity: 0.92; font-weight: 700; display: block; margin-top: 2px; }
 
     .sound-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 20px;
-      padding: 7px 13px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #ffffff;
       cursor: pointer;
-      color: var(--text);
-      transition: background-color 0.15s;
       flex-shrink: 0;
     }
 
-    .sound-btn:active {
-      background: #e2e8f0;
-    }
-
     /* ==========================================
-       画面切り替え・共通パーツ
+       画面・共通UI
        ========================================== */
-    .screen {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-    }
-
-    .screen.active {
-      display: flex;
-    }
+    .screen { display: none; flex-direction: column; gap: 11px; flex: 1; }
+    .screen.active { display: flex; }
 
     .section-card {
       background: var(--card);
       border-radius: 14px;
-      padding: 15px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
+      padding: 13px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-light);
     }
 
     .section-title {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 800;
       color: var(--muted);
-      margin: 0 0 10px 0;
+      margin: 0 0 9px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .primary-btn {
-      background: var(--primary);
+      background: linear-gradient(135deg, #0d9488, #0284c7, #4f46e5);
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      padding: 15px;
-      font-size: 1rem;
+      padding: 13px;
+      font-size: 0.93rem;
       font-weight: 800;
       cursor: pointer;
       width: 100%;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
-      transition: transform 0.1s, background-color 0.15s;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
     }
-
-    .primary-btn:active {
-      transform: scale(0.98);
-      background: var(--primary-dark);
-    }
+    .primary-btn:active:not(:disabled) { transform: scale(0.98); }
+    .primary-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; opacity: 0.7; }
 
     .weak-btn {
       background: var(--warning-light);
       color: var(--warning);
       border: 2px solid var(--warning);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.92rem;
+      padding: 11px;
+      font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
       width: 100%;
-      transition: transform 0.1s;
-    }
-
-    .weak-btn:active {
-      transform: scale(0.98);
     }
 
     .secondary-btn {
@@ -171,80 +153,217 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 0.9rem;
+      padding: 11px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       width: 100%;
     }
 
-    .secondary-btn:active {
-      background: #f1f5f9;
-    }
-
     /* ==========================================
-       上部3タブ切り替え
+       1段4等分タブナビゲーション
        ========================================== */
     .game-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: #e2e8f0;
-      padding: 5px;
+      padding: 4px;
       border-radius: 14px;
     }
-
     .game-tab-btn {
       background: transparent;
       border: none;
       border-radius: 10px;
-      padding: 10px 4px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      padding: 8px 2px;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.18s;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
     }
+    .game-tab-btn.active { background: var(--card); color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+    .tab-icon { font-size: 1rem; line-height: 1.1; }
+    .tab-label { font-size: 0.63rem; font-weight: 800; white-space: nowrap; }
 
-    .game-tab-btn.active {
+    .tab-panel { display: none; flex-direction: column; gap: 11px; }
+    .tab-panel.active { display: flex; }
+
+    /* タブ①サブ4ボタン */
+    .sub-pills-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .sub-pill-btn {
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 2px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-pill-btn.active { background: var(--card); color: var(--primary-dark); box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
+
+    /* ==========================================
+       図解ステージ共通
+       ========================================== */
+    .svg-stage-card {
       background: var(--card);
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-
-    .game-tab-sub {
-      font-size: 0.63rem;
-      font-weight: 600;
-      opacity: 0.85;
-    }
-
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    /* モード選択ボタン */
-    .mode-list {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.05);
     }
 
-    .select-btn {
-      background: var(--bg);
+    .stage-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill-btn {
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .toggle-pill-btn.off {
+      background: #f1f5f9;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 5px;
+      overflow: hidden;
+    }
+    .svg-box svg { display: block; width: 100%; height: auto; user-select: none; }
+
+    .tap-part { cursor: pointer; transition: opacity 0.16s, filter 0.16s; }
+    .tap-part:hover { opacity: 0.86; }
+
+    /* 国試ハイライト切替チップ（12脳神経） */
+    .hl-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .hl-chip {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 9px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hl-chip.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    .origin-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .origin-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 2px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .origin-btn.active {
+      background: var(--teal-light);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .mini-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .mini-switch-btn {
+      background: #f8fafc;
       border: 2px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.85rem;
+      padding: 9px 4px;
+      font-size: 0.79rem;
+      font-weight: 900;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mini-switch-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .detail-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.52;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .detail-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .detail-title { font-size: 0.93rem; font-weight: 900; color: var(--text); }
+    .pill-tag {
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+    .pill-tag.warn {
+      background: var(--gold-bg);
+      color: #92400e;
+      border-color: var(--gold-border);
+    }
+
+    /* コース選択・記録ピル */
+    .mode-list { display: flex; flex-direction: column; gap: 8px; }
+    .select-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.83rem;
       font-weight: 800;
       color: var(--text);
       cursor: pointer;
@@ -253,65 +372,42 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      transition: all 0.15s;
     }
-
-    .select-btn.selected {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .select-btn .sub {
-      font-size: 0.68rem;
-      font-weight: 700;
+    .select-btn.selected { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .select-btn-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .select-btn .sub { font-size: 0.69rem; font-weight: 600; color: var(--muted); }
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 9px;
+      background: #e2e8f0;
       color: var(--muted);
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
+    .record-pill.has-record { background: #ffffff; border: 1px solid var(--primary-border); color: var(--text); }
+    .mini-rank { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; font-size: 0.7rem; font-weight: 900; }
+    .rank-S { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .rank-A { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .rank-B { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
 
-    .select-btn.selected .sub {
-      color: var(--primary-dark);
-    }
-
-    .best-record {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* 集めチャレンジ説明ボックス */
-    .collect-intro-box {
+    .intro-box {
       background: var(--primary-light);
       border: 1px solid var(--primary-border);
       border-radius: 12px;
-      padding: 13px 14px;
-      font-size: 0.82rem;
-      color: #1e3a8a;
-      line-height: 1.6;
+      padding: 11px 12px;
+      font-size: 0.79rem;
+      color: #0c4a6e;
+      line-height: 1.55;
     }
-
-    .challenge-preview-list {
-      margin: 10px 0 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .challenge-preview-list li {
-      background: #ffffff;
-      border: 1px solid var(--primary-border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
+    .best-record { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-align: center; }
 
     /* ==========================================
-       共通ステータスバー
+       プレイ共通UI
        ========================================== */
     .status-bar {
       display: flex;
@@ -320,86 +416,34 @@
       background: var(--card);
       padding: 10px 14px;
       border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .combo-badge { color: var(--warning); }
-    .miss-badge { color: var(--danger); }
-
-    /* ==========================================
-       タブ1：スピード・マッチング プレイ画面
-       ========================================== */
-    .board {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 9px;
-      flex: 1;
-      align-content: start;
-    }
-
-    .column {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .col-header {
-      font-size: 0.74rem;
-      text-align: center;
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      min-height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
       font-size: 0.84rem;
       font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.1s, background-color 0.15s, border-color 0.15s, opacity 0.25s;
-      user-select: none;
-      word-break: break-word;
-      line-height: 1.3;
+      border: 1px solid var(--border-light);
+      font-variant-numeric: tabular-nums;
     }
+    .combo-badge { color: var(--gold); }
+    .miss-badge { color: var(--danger); }
 
-    .card.answer-card {
-      font-size: 0.74rem;
-      font-weight: 700;
-      line-height: 1.32;
-    }
+    .progress-track { width: 100%; height: 8px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #0d9488, #0284c7, #4f46e5); border-radius: 999px; transition: width 0.25s ease; }
 
-    .card.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-      transform: scale(1.02);
-    }
-
-    .card.correct {
-      border-color: var(--success);
-      background: var(--success-light);
-      color: var(--success);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .card.wrong {
-      border-color: var(--danger);
+    .hint-toast {
+      min-height: 56px;
       background: var(--danger-light);
-      color: var(--danger);
-      animation: shake 0.35s;
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.45;
     }
+    .hint-toast.show { opacity: 1; }
+    .hint-toast.ok-toast { background: var(--success-light); border-color: var(--success-border); color: #166534; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -408,725 +452,531 @@
       60% { transform: translateX(-4px); }
       80% { transform: translateX(4px); }
     }
+    .shake { animation: shake 0.36s ease-in-out; }
 
-    .hint-toast {
-      min-height: 58px;
-      background: var(--danger-light);
-      border: 1px solid #fca5a5;
-      color: #991b1b;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      opacity: 0;
-      transition: opacity 0.2s;
-      line-height: 1.42;
-    }
-
-    .hint-toast.show {
-      opacity: 1;
-    }
-
-    /* ==========================================
-       タブ2：特徴別 集めチャレンジ プレイ画面
-       ========================================== */
-    .challenge-banner {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    /* 図クイズ */
+    .quiz-banner {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
       color: #ffffff;
-      border-radius: 14px;
-      padding: 15px 14px;
+      border-radius: 13px;
+      padding: 12px 14px;
       text-align: center;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
     }
+    .quiz-banner-q { font-size: 0.93rem; font-weight: 900; line-height: 1.45; }
+    .quiz-banner-sub { font-size: 0.7rem; opacity: 0.92; margin-top: 3px; font-weight: 700; }
 
-    .challenge-question-title {
-      font-size: 1.02rem;
-      font-weight: 900;
-      line-height: 1.45;
-      margin: 0 0 8px 0;
-    }
-
-    .challenge-highlight {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 2px 10px;
-      border-radius: 8px;
-      margin-bottom: 4px;
-    }
-
-    .select-counter-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.24);
-      padding: 3px 13px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .collect-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      flex: 1;
-      align-content: start;
-    }
-
-    .collect-card {
+    /* マッチング */
+    .board { display: grid; grid-template-columns: 0.92fr 1.33fr; gap: 9px; flex: 1; align-content: start; }
+    .column { display: flex; flex-direction: column; gap: 9px; }
+    .col-header { font-size: 0.72rem; text-align: center; color: var(--muted); font-weight: 800; }
+    .match-card {
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 10px;
-      min-height: 78px;
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 68px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.81rem;
       font-weight: 800;
-      color: var(--text);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: transform 0.1s, opacity 0.25s;
       user-select: none;
-      line-height: 1.3;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      line-height: 1.32;
     }
+    .match-card.answer-card { font-size: 0.73rem; font-weight: 700; }
+    .match-card.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); transform: scale(1.02); }
+    .match-card.correct { border-color: var(--success); background: var(--success-light); color: var(--success); opacity: 0; pointer-events: none; }
+    .match-card.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); animation: shake 0.35s; }
 
-    .collect-card:active {
-      transform: scale(0.97);
-    }
-
-    .collect-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
-    }
-
-    .collect-card.correct {
-      border-color: var(--success);
-      background: var(--success-light);
-      color: var(--success);
-    }
-
-    .collect-card.wrong {
-      border-color: var(--danger);
-      background: var(--danger-light);
-      color: var(--danger);
-      animation: shake 0.38s;
-    }
-
-    .collect-feedback {
-      min-height: 70px;
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.81rem;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      line-height: 1.45;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .collect-feedback.show-ok {
-      opacity: 1;
-      background: var(--success-light);
-      border: 1px solid #86efac;
-      color: #166534;
-    }
-
-    .collect-feedback.show-ng {
-      opacity: 1;
-      background: var(--danger-light);
-      border: 1px solid #fca5a5;
-      color: #991b1b;
-    }
-
-    /* ==========================================
-       タブ3：12対まとめ（チートシート）
-       ========================================== */
-    .mnemonic-box {
-      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
-      border: 2px solid var(--primary-border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .mnemonic-title {
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      margin: 0;
-    }
-
-    .mnemonic-main {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text);
-      border: 1px solid #dbeafe;
-      line-height: 1.5;
-    }
-
-    .mnemonic-sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .mnemonic-chip {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      border: 1px solid #e2e8f0;
-      line-height: 1.4;
-    }
-
-    .mnemonic-chip span {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .cheat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .cheat-card {
+    /* 仕分け */
+    .question-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 13px; }
+    .prompt-card {
       background: var(--card);
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 13px 14px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-      font-size: 0.8rem;
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px 16px 26px;
+      min-height: 175px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-    }
-
-    .cheat-head {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #f1f5f9;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(15,23,42,0.06);
     }
+    .prompt-card.flash-ok { background: var(--success-light); border-color: var(--success); }
+    .prompt-card.flash-ng { background: var(--danger-light); border-color: var(--danger); animation: shake 0.36s; }
+    .category-pill { background: #f1f5f9; color: var(--muted); font-size: 0.72rem; font-weight: 800; padding: 3px 11px; border-radius: 20px; margin-bottom: 10px; border: 1px solid var(--border-light); }
+    .prompt-text { font-size: 1.04rem; font-weight: 900; color: var(--text); line-height: 1.5; }
 
-    .cheat-name {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-
-    .badge-group {
+    .choice-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .choice-btn {
+      border-radius: 14px;
+      padding: 15px 6px;
+      min-height: 86px;
       display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-weight: 900;
+      text-align: center;
     }
-
-    .badge {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 20px;
-    }
-
-    .badge-sensory { background: #e0f2fe; color: #0369a1; }
-    .badge-motor { background: #dcfce7; color: #15803d; }
-    .badge-mixed { background: #fef3c7; color: #b45309; }
-    .badge-para { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); }
-
-    .cheat-row strong {
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .cheat-hint {
-      background: #f8fafc;
-      border-left: 3px solid var(--primary);
-      padding: 6px 9px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.77rem;
-      font-weight: 700;
-      color: #334155;
-      margin-top: 2px;
-    }
+    .choice-btn.btn-true { background: var(--success-light); border: 2.5px solid var(--success); color: #15803d; }
+    .choice-btn.btn-false { background: var(--danger-light); border: 2.5px solid var(--danger); color: #b91c1c; }
+    .choice-btn.btn-sens { background: #eff6ff; border: 2px solid #2563eb; color: #1d4ed8; }
+    .choice-btn.btn-mot  { background: #fff1f2; border: 2px solid #e11d48; color: #be123c; }
+    .choice-btn.btn-mix  { background: #f0fdfa; border: 2px solid #0d9488; color: #0f766e; }
+    .choice-main { font-size: 0.94rem; }
+    .choice-sub { font-size: 0.67rem; font-weight: 700; opacity: 0.85; }
+    .key-guide { text-align: center; font-size: 0.69rem; color: var(--muted); font-weight: 600; }
 
     /* ==========================================
-       共通リザルト画面
+       タブ④：📖 まとめ図鑑
        ========================================== */
-    .result-hero {
-      text-align: center;
-      padding: 18px 16px;
-      background: var(--card);
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-    }
-
-    .new-record-badge {
-      display: inline-block;
-      background: var(--warning-light);
-      color: var(--warning);
-      border: 1px solid #fcd34d;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 3px 11px;
-      border-radius: 20px;
-      margin-bottom: 6px;
-    }
-
-    .rank-badge {
-      display: inline-block;
-      font-size: 3rem;
-      font-weight: 900;
-      line-height: 1.05;
-      margin: 4px 0;
-    }
-
-    .rank-badge.S { color: #d97706; }
-    .rank-badge.A { color: #2563eb; }
-    .rank-badge.B { color: #16a34a; }
-
-    .stats-row {
-      display: flex;
-      justify-content: space-around;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .stats-row strong {
-      display: block;
-      font-size: 1.02rem;
-      color: var(--text);
-      margin-top: 2px;
-    }
-
-    .topic-box {
-      background: var(--primary-light);
-      border: 2px dashed var(--primary);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .topic-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .topic-target {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .toggle-answer-btn {
-      background: #ffffff;
-      border: 1px solid var(--primary);
-      color: var(--primary);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .topic-answer {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--primary-border);
-      font-size: 0.81rem;
-      line-height: 1.55;
-    }
-
-    .topic-answer.open {
-      display: block;
-    }
-
-    .miss-item {
-      border-bottom: 1px solid #e2e8f0;
-      padding: 10px 0;
-      font-size: 0.8rem;
+    .rules-stack { display: flex; flex-direction: column; gap: 8px; }
+    .rule-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
       line-height: 1.5;
     }
+    .rule-card strong { display: block; color: var(--primary-dark); font-size: 0.8rem; margin-bottom: 2px; }
 
-    .miss-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border-light); }
+    .cheat-table { width: 100%; min-width: 470px; border-collapse: collapse; font-size: 0.72rem; line-height: 1.44; background: var(--card); }
+    .cheat-table th, .cheat-table td { padding: 7px 7px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
+    .cheat-table thead th { background: #f1f5f9; font-weight: 900; }
+    .cheat-table td.cell-head { font-weight: 900; background: #f8fafc; white-space: nowrap; }
+    .cheat-table tr:last-child td { border-bottom: none; }
 
-    .miss-name {
-      font-weight: 900;
-      font-size: 0.94rem;
-      color: var(--danger);
-      margin-bottom: 3px;
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      background: #f8fafc;
+      margin-bottom: 8px;
+      outline: none;
     }
+    .filter-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+    .filter-chip { background: #f8fafc; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 5px 10px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+    .filter-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
 
-    .perfect-box {
-      background: var(--success-light);
-      border: 1px solid #86efac;
-      color: #166534;
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
+    .cheat-list { display: flex; flex-direction: column; gap: 7px; }
+    .cheat-item { background: var(--card); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 11px; font-size: 0.77rem; display: flex; flex-direction: column; gap: 3px; }
+    .cheat-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cheat-name { font-size: 0.88rem; font-weight: 900; }
+    .cat-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 20px; background: var(--primary-light); color: var(--primary-dark); }
+
+    .group-card { background: var(--teal-light); border: 1.5px dashed var(--teal); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.79rem; }
+    .group-card:last-child { margin-bottom: 0; }
+    .group-q { font-weight: 800; margin-bottom: 6px; }
+    .toggle-answer-btn { background: #ffffff; border: 1px solid var(--teal); color: var(--teal); border-radius: 8px; padding: 5px 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .group-ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--teal-border); color: #134e4a; line-height: 1.5; }
+    .group-ans.open { display: block; }
+
+    /* リザルト */
+    .result-hero { text-align: center; padding: 15px; background: var(--card); border-radius: 14px; border: 1px solid var(--border-light); }
+    .new-record-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 5px; }
+    .rank-badge { display: inline-block; font-size: 2.8rem; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #0284c7; }
+    .rank-badge.B { color: #16a34a; }
+    .stats-row { display: flex; justify-content: space-around; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 0.78rem; color: var(--muted); }
+    .stats-row strong { display: block; font-size: 0.98rem; color: var(--text); margin-top: 2px; }
+    .review-item { border-bottom: 1px solid var(--border-light); padding: 8px 0; font-size: 0.78rem; line-height: 1.5; }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-name { font-weight: 900; font-size: 0.85rem; color: var(--danger); margin-bottom: 2px; }
+    .perfect-box { background: var(--success-light); border: 1px solid var(--success-border); color: #166534; border-radius: 12px; padding: 12px; text-align: center; font-size: 0.84rem; font-weight: 800; }
+
+    footer { text-align: center; padding: 20px 10px 8px; color: #64748b; font-size: 12px; margin-top: auto; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 共通ヘッダー -->
-    <header>
-      <div class="header-title-wrap">
-        <h1>脳神経12対 マスター</h1>
-        <span class="header-sub">OT 1・2年次 解剖学・神経学（全12対）</span>
+    <!-- ヘッダー -->
+    <header class="hero-header">
+      <div>
+        <h1>🧠 脳神経・大脳機能局在マスター</h1>
+        <span class="header-sub">ブロードマン領野・12脳神経・舌＆外眼筋 図解＆クイズ</span>
       </div>
       <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
     </header>
 
     <!-- ==========================================
-         1. トップ画面（3タブ切り替え）
+         1. トップ画面（1段4等分タブ）
          ========================================== -->
     <section id="startScreen" class="screen active">
-      <div class="game-tabs">
-        <button id="tabMatchBtn" class="game-tab-btn active" type="button">
-          <span>⚡ マッチング</span>
-          <span class="game-tab-sub">4段階スピード</span>
-        </button>
-        <button id="tabCollectBtn" class="game-tab-btn" type="button">
-          <span>🎯 特徴別集め</span>
-          <span class="game-tab-sub">全4問連続</span>
-        </button>
-        <button id="tabSummaryBtn" class="game-tab-btn" type="button">
-          <span>📖 12対まとめ</span>
-          <span class="game-tab-sub">復習シート</span>
-        </button>
-      </div>
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <button id="tabVisualBtn" class="game-tab-btn active" type="button"><span class="tab-icon">🧠</span><span class="tab-label">図解＆クイズ</span></button>
+        <button id="tabMatchBtn" class="game-tab-btn" type="button"><span class="tab-icon">⚡</span><span class="tab-label">マッチング</span></button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button"><span class="tab-icon">🎯</span><span class="tab-label">仕分け</span></button>
+        <button id="tabSummaryBtn" class="game-tab-btn" type="button"><span class="tab-icon">📖</span><span class="tab-label">まとめ図鑑</span></button>
+      </nav>
 
-      <!-- タブ①：スピード・マッチング -->
-      <div id="panelMatch" class="tab-panel active">
-        <div class="section-card">
-          <p class="section-title">出題モードを選ぶ（12対：6枚×2バッチ）</p>
-          <div class="mode-list">
-            <button class="select-btn match-mode-btn selected" type="button" data-mode="num_name">
-              <span><strong>初級1</strong>：番号（Ⅰ〜Ⅻ） ↔ 脳神経名</span>
-              <span class="sub">まずは名称</span>
-            </button>
-            <button class="select-btn match-mode-btn" type="button" data-mode="category">
-              <span><strong>初級2</strong>：脳神経名 ↔ 機能区分</span>
-              <span class="sub">感覚/運動/混合</span>
-            </button>
-            <button class="select-btn match-mode-btn" type="button" data-mode="foramen">
-              <span><strong>中級</strong>：脳神経名 ↔ 頭蓋底の通過孔</span>
-              <span class="sub">国試頻出</span>
-            </button>
-            <button class="select-btn match-mode-btn" type="button" data-mode="symptom">
-              <span><strong>上級</strong>：脳神経名 ↔ 障害症状</span>
-              <span class="sub">臨床・評価</span>
-            </button>
-          </div>
+      <!-- ==========================================
+           タブ①：🧠 図解＆クイズ（4サブモード）
+           ========================================== -->
+      <div id="panelVisual" class="tab-panel active">
+        <div class="sub-pills-4">
+          <button id="subBrodBtn" class="sub-pill-btn active" type="button">🧠 機能局在</button>
+          <button id="subCnBtn" class="sub-pill-btn" type="button">⚡ 12脳神経</button>
+          <button id="subMiniBtn" class="sub-pill-btn" type="button">👅 舌＆眼球</button>
+          <button id="subQuizBtn" class="sub-pill-btn" type="button">🎯 図クイズ</button>
         </div>
 
-        <button id="startMatchBtn" class="primary-btn" type="button">スタート！</button>
-        <button id="weakBtn" class="weak-btn" type="button" style="display:none;">
-          🔥 弱点だけ復習（<span id="weakCount">0</span>個）
-        </button>
-        <div id="matchBestRecord" class="best-record"></div>
-      </div>
-
-      <!-- タブ②：特徴別 集めチャレンジ -->
-      <div id="panelCollect" class="tab-panel">
-        <div class="section-card">
-          <p class="section-title">🎯 ルール説明（全4問連続クリア）</p>
-          <div class="collect-intro-box">
-            国試で超頻出の「共通する特徴」を持つ脳神経をカードから選び出します。<br>
-            必要枚数（3枚または4枚）をタップした瞬間に自動判定！<strong>1回でも間違えると第1問からやり直し</strong>になります。
-            <ul class="challenge-preview-list">
-              <li>第1問：純粋な感覚神経（感覚のみ）を3つ選べ！</li>
-              <li>第2問：眼球運動を支配する脳神経を3つ選べ！</li>
-              <li>第3問：頸静脈孔を通過する脳神経を3つ選べ！</li>
-              <li>第4問：副交感神経線維を含む脳神経を4つ選べ！</li>
-            </ul>
+        <!-- サブ1：🧠 機能局在（ブロードマン）マップ -->
+        <div id="brodmannView" class="svg-stage-card">
+          <div class="stage-toolbar">
+            <span style="font-size:0.74rem; font-weight:800; color:var(--muted);">左大脳半球（外側面）タップで解説</span>
+            <button id="brodNumToggle" class="toggle-pill-btn" type="button">🔢 領野番号 ON</button>
           </div>
+          <div class="svg-box">
+            <svg id="brodmannSvg" viewBox="0 0 380 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="左大脳半球ブロードマン機能局在マップ"></svg>
+          </div>
+          <div id="brodmannDetailCard" class="detail-card"></div>
         </div>
 
-        <button id="startCollectBtn" class="primary-btn" type="button">特徴別チャレンジ開始！（全4問）</button>
-        <div id="collectBestRecord" class="best-record"></div>
+        <!-- サブ2：⚡ 12脳神経・頭部＆脳底マップ -->
+        <div id="cnMapView" class="svg-stage-card" style="display:none;">
+          <div id="cnHlChips" class="hl-chips"></div>
+          <div id="cnOriginRow" class="origin-row"></div>
+          <div class="svg-box">
+            <svg id="cnMapSvg" viewBox="0 0 380 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="頭部底面シルエットと12脳神経マップ"></svg>
+          </div>
+          <div id="cnDetailCard" class="detail-card"></div>
+        </div>
+
+        <!-- サブ3：👅 舌＆👀 眼球ミニ図解 -->
+        <div id="miniDiagramView" class="svg-stage-card" style="display:none;">
+          <div class="mini-switch-row">
+            <button id="miniTongueBtn" class="mini-switch-btn active" type="button">👅 舌の神経支配</button>
+            <button id="miniEyeBtn" class="mini-switch-btn" type="button">👀 外眼筋（SO4・LR6）</button>
+          </div>
+          <div class="svg-box">
+            <svg id="miniSvg" viewBox="0 0 360 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="舌および外眼筋の神経支配図解"></svg>
+          </div>
+          <div id="miniDetailCard" class="detail-card"></div>
+        </div>
+
+        <!-- サブ4：🎯 図タップクイズ（2コース・全12問） -->
+        <div id="vQuizIntroView" style="display:none; flex-direction:column; gap:11px;">
+          <div class="section-card">
+            <p class="section-title">🎯 図タップクイズを選ぶ（全12問）</p>
+            <div id="vQuizCourseList" class="mode-list"></div>
+          </div>
+          <div class="intro-box">
+            ラベルを隠した大脳SVG・頭部脳底SVG・舌SVGの上で、該当する領野や脳神経を<strong>直接タップ</strong>して回答します！
+          </div>
+          <button id="startVQuizBtn" class="primary-btn" type="button">🎯 図タップクイズをスタート！</button>
+          <div id="vQuizBestText" class="best-record"></div>
+        </div>
       </div>
 
-      <!-- タブ③：12対まとめ（復習用チートシート） -->
+      <!-- ==========================================
+           タブ②：⚡ マッチング
+           ========================================== -->
+      <div id="panelMatch" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（全32ペア）</p>
+          <div id="matchCourseList" class="mode-list"></div>
+        </div>
+        <button id="startMatchBtn" class="primary-btn" type="button">マッチングをスタート！</button>
+        <button id="weakMatchBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakMatchCount">0</span>ペア）
+        </button>
+        <div id="matchBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ③：🎯 仕分け
+           ========================================== -->
+      <div id="panelSort" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（2コース・計28問）</p>
+          <div id="sortCourseList" class="mode-list"></div>
+        </div>
+        <button id="startSortBtn" class="primary-btn" type="button">スピード仕分けをスタート！</button>
+        <button id="weakSortBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakSortCount">0</span>問）
+        </button>
+        <div id="sortBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ④：📖 まとめ図鑑
+           ========================================== -->
       <div id="panelSummary" class="tab-panel">
-        <div class="mnemonic-box">
-          <p class="mnemonic-title">💡 まずはこれだけ！脳神経12対の語呂合わせ</p>
-          <div class="mnemonic-main">
-            「嗅いで（Ⅰ）見て（Ⅱ）動く（Ⅲ）車（Ⅳ）の三（Ⅴ）の外（Ⅵ）、顔（Ⅶ）聞いて（Ⅷ）舌（Ⅸ）迷う（Ⅹ）副（Ⅺ）舌下（Ⅻ）」
-          </div>
-          <div class="mnemonic-sub-grid">
-            <div class="mnemonic-chip">
-              <span>副交感神経を含む4つ</span>
-              みなとく（Ⅲ・Ⅶ・Ⅸ・Ⅹ）
-            </div>
-            <div class="mnemonic-chip">
-              <span>純粋な感覚神経3つ</span>
-              い・に・や（Ⅰ・Ⅱ・Ⅷ）
-            </div>
+        <!-- ① 国試の5大鉄則 -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">① 国試の5大鉄則カード</p>
+          <div class="rules-stack">
+            <div class="rule-card"><strong>① 12脳神経の順番と語呂合わせ</strong>「<strong>嗅</strong>いで<strong>視</strong>る<strong>動</strong>く<strong>車</strong>の<strong>三</strong><strong>外</strong><strong>顔</strong>、<strong>内</strong><strong>舌</strong><strong>迷</strong>う<strong>副</strong><strong>舌下</strong>」<br>起始：大脳(Ⅰ・Ⅱ)／中脳(Ⅲ・Ⅳ)／橋(Ⅴ・Ⅵ・Ⅶ・Ⅷ)／延髄(Ⅸ・Ⅹ・Ⅺ・Ⅻ)</div>
+            <div class="rule-card"><strong>② 副交感神経を含む4つの脳神経＝「港（みなとく）」</strong><strong>Ⅲ動眼・Ⅶ顔面・Ⅸ舌咽・Ⅹ迷走</strong>の4つだけ！（三叉Ⅴは含まない！）</div>
+            <div class="rule-card"><strong>③ 舌の神経支配（超頻出ひっかけ）</strong>前2/3：一般知覚＝<strong>Ⅴ三叉(下顎)</strong>・味覚＝<strong>Ⅶ顔面(鼓索)</strong> ／ 後1/3：知覚・味覚とも<strong>Ⅸ舌咽</strong> ／ 運動＝<strong>Ⅻ舌下</strong>（麻痺で<strong>患側</strong>へ偏位！）</div>
+            <div class="rule-card"><strong>④ 外眼筋の支配＝「SO4・LR6」</strong><strong>上斜筋(SO)＝Ⅳ滑車</strong>（脳幹背側から出る唯一の脳神経）、<strong>外側直筋(LR)＝Ⅵ外転</strong>、残り4筋＋上眼瞼挙筋＝<strong>Ⅲ動眼</strong>。</div>
+            <div class="rule-card"><strong>⑤ 中心溝の前後＝「前が運動・後が感覚」</strong>中心前回＝<strong>4野（一次運動野）</strong>、中心後回＝<strong>3・1・2野（一次体性感覚野）</strong>。前頭葉44・45野＝ブローカ野、側頭葉22野＝ウェルニッケ野。</div>
           </div>
         </div>
 
-        <div id="cheatList" class="cheat-list"></div>
+        <!-- ② 12脳神経 完全一覧表 -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">② 12脳神経 完全一覧表</p>
+          <div class="table-scroll">
+            <table class="cheat-table">
+              <thead><tr><th>番号・名称</th><th>起始</th><th>成分</th><th>副交感</th><th>主な機能・孔</th></tr></thead>
+              <tbody id="cnSummaryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ③ ブロードマン主要領野 一覧表 -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">③ ブロードマン主要領野 一覧表</p>
+          <div class="table-scroll">
+            <table class="cheat-table">
+              <thead><tr><th>領野</th><th>名称（葉）</th><th>主な機能</th><th>障害時の代表症状</th></tr></thead>
+              <tbody id="brodSummaryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ④ キーワード検索＆フィルタ付きチートシート -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">
+            <span>④ 全32項目チートシート（検索・フィルタ）</span>
+            <span id="summaryCountText" style="color:var(--primary);">32項目</span>
+          </p>
+          <input id="summarySearch" class="search-input" type="search" placeholder="キーワード検索（例：滑車、味覚、ブローカ、44、副交感…）">
+          <div id="summaryFilters" class="filter-chips"></div>
+          <div id="cheatList" class="cheat-list"></div>
+        </div>
+
+        <!-- ⑤ グループ学習お題（3問） -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">⑤ グループ学習お題（3問）</p>
+          <div id="summaryGroupTopics"></div>
+        </div>
       </div>
     </section>
 
     <!-- ==========================================
-         2. プレイ画面（タブ①：スピード・マッチング）
+         2. プレイ画面（🎯 図タップクイズ）
+         ========================================== -->
+    <section id="vQuizScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="vqTimer">0.0</span>秒</span>
+        <span>問題 <span id="vqProgress">1 / 6</span></span>
+        <span class="miss-badge">ミス <span id="vqMiss">0</span>回</span>
+      </div>
+      <div class="quiz-banner">
+        <div id="vqPrompt" class="quiz-banner-q">問題文</div>
+        <div class="quiz-banner-sub">図上の該当部位・神経を直接タップしよう</div>
+      </div>
+      <div class="svg-stage-card">
+        <div class="svg-box"><svg id="vqSvg" viewBox="0 0 380 265" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      </div>
+      <div id="vqToast" class="hint-toast"></div>
+      <button id="quitVqBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面（⚡ マッチング）
          ========================================== -->
     <section id="matchPlayScreen" class="screen">
       <div class="status-bar">
         <span>⏱ <span id="matchTimer">0.0</span>秒</span>
-        <span>残り <span id="matchRemaining">12</span>ペア</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
         <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
       </div>
-
       <div class="board">
-        <div class="column">
-          <div id="leftColHeader" class="col-header">脳神経</div>
-          <div id="leftCol" class="column"></div>
-        </div>
-        <div class="column">
-          <div id="rightColHeader" class="col-header">解答</div>
-          <div id="rightCol" class="column"></div>
-        </div>
+        <div class="column"><div class="col-header">脳神経・領野</div><div id="matchLeftCol" class="column"></div></div>
+        <div class="column"><div class="col-header">働き・起始・症状</div><div id="matchRightCol" class="column"></div></div>
       </div>
-
-      <div id="hintToast" class="hint-toast"></div>
-      <button id="quitMatchBtn" class="secondary-btn" type="button">トップに戻る</button>
+      <div id="matchHintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
     </section>
 
     <!-- ==========================================
-         3. プレイ画面（タブ②：特徴別 集めチャレンジ）
+         4. プレイ画面（🎯 仕分け）
          ========================================== -->
-    <section id="collectPlayScreen" class="screen">
+    <section id="sortPlayScreen" class="screen">
       <div class="status-bar">
-        <span>⏱ <span id="collectTimer">0.0</span>秒</span>
-        <span id="collectProgress">第1問 / 全4問</span>
-        <span class="miss-badge">やり直し <span id="collectMiss">0</span>回</span>
+        <span>⏱ <span id="sortTimer">0.0</span>秒</span>
+        <span>問題 <span id="sortProgress">1 / 12</span></span>
+        <span class="miss-badge">ミス <span id="sortMiss">0</span>回</span>
       </div>
-
-      <div class="challenge-banner">
-        <div id="collectQuestionTitle" class="challenge-question-title"></div>
-        <span id="collectSelectCount" class="select-counter-pill">選択中: 0 / 3</span>
+      <div class="progress-track"><div id="sortProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="question-stage">
+        <div id="sortPromptCard" class="prompt-card">
+          <span id="sortCatPill" class="category-pill">脳神経</span>
+          <div id="sortPromptText" class="prompt-text">問題文</div>
+        </div>
+        <div id="sortChoiceWrap" class="choice-row-2"></div>
+        <div id="sortKeyGuide" class="key-guide">PCはキーボードの「←（⭕正しい）」「→（❌誤り）」キーでも操作できます</div>
       </div>
-
-      <div id="collectGrid" class="collect-grid"></div>
-
-      <div id="collectFeedback" class="collect-feedback"></div>
-      <button id="quitCollectBtn" class="secondary-btn" type="button">トップに戻る</button>
+      <div id="sortHintToast" class="hint-toast"></div>
+      <button id="quitSortBtn" class="secondary-btn" type="button">タイトルに戻る</button>
     </section>
 
     <!-- ==========================================
-         4. 共通リザルト画面
+         5. 共通リザルト画面
          ========================================== -->
     <section id="resultScreen" class="screen">
       <div class="result-hero">
-        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベストタイム更新！</div>
-        <div style="font-size:0.82rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベスト記録更新！</div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">クリアランク</div>
         <div id="rankBadge" class="rank-badge S">S</div>
-        <div id="resultSub" style="font-size:0.86rem; font-weight:800;"></div>
+        <div id="resultSub" style="font-size:0.83rem; font-weight:800;"></div>
         <div class="stats-row">
           <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
           <div>ミス回数<strong id="finalMiss">0回</strong></div>
-          <div><span id="finalThirdLabel">最大連続</span><strong id="finalThirdValue">0回</strong></div>
+          <div><span id="finalThirdLabel">正答率</span><strong id="finalThirdValue">100%</strong></div>
         </div>
       </div>
-
-      <!-- グループ学習「ひとこと解説お題」 -->
-      <div class="topic-box">
-        <div class="topic-label">👥 グループ学習「ひとこと解説お題」</div>
-        <div id="topicTarget" class="topic-target"></div>
-        <div style="font-size:0.82rem;">この脳神経の<strong>「通過孔」</strong>と<strong>「障害されたときの症状・検査法」</strong>を班のメンバーに1分で説明してみよう！</div>
-        <button id="toggleTopicAnswer" class="toggle-answer-btn" type="button">解答・ヒントを見る</button>
-        <div id="topicAnswer" class="topic-answer"></div>
+      <div class="section-card">
+        <p id="reviewSectionTitle" class="section-title">今回ミスした項目</p>
+        <div id="reviewList"></div>
       </div>
-
-      <!-- 今回ミスした脳神経の完全復習リスト -->
-      <div id="missSection" class="section-card">
-        <p id="missSectionTitle" class="section-title">今回ミスした脳神経（復習リスト）</p>
-        <div id="missList"></div>
-      </div>
-
-      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ（リベンジ）</button>
-      <button id="backHomeBtn" class="secondary-btn" type="button">トップに戻る</button>
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
     </section>
+
+    <footer>&copy;Created by Shunsuke Usui</footer>
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * 1. 脳神経12対 マスターデータ
-     * =========================================================================
-     */
-    const CRANIAL_NERVES = [
-      {
-        id: "cn01", num: "Ⅰ", name: "嗅神経",
-        category: "感覚のみ", typeKey: "sensory", parasympathetic: false,
-        foramen: "篩板（篩骨）",
-        func: "嗅覚",
-        symptom: "嗅覚障害（無嗅覚症）",
-        hint: "第1脳神経。唯一、視床を経由せずに大脳皮質（嗅覚野）へ伝わる！"
-      },
-      {
-        id: "cn02", num: "Ⅱ", name: "視神経",
-        category: "感覚のみ", typeKey: "sensory", parasympathetic: false,
-        foramen: "視神経管",
-        func: "視覚・対光反射の求心路",
-        symptom: "視力低下・視野欠損（半盲など）",
-        hint: "視交叉で鼻側線維が交差。対光反射の「光を感じる側（求心路）」を担当。"
-      },
-      {
-        id: "cn03", num: "Ⅲ", name: "動眼神経",
-        category: "運動（副交感あり）", typeKey: "motor", parasympathetic: true,
-        foramen: "上眼窩裂",
-        func: "眼球運動（上・下・内直筋、下斜筋）・上眼瞼挙上・縮瞳",
-        symptom: "眼瞼下垂・外斜視・散瞳・対光反射消失",
-        hint: "副交感（みなとく）の1つ。障害されると「まぶたが下がり、目が外を向く」。"
-      },
-      {
-        id: "cn04", num: "Ⅳ", name: "滑車神経",
-        category: "運動のみ", typeKey: "motor", parasympathetic: false,
-        foramen: "上眼窩裂",
-        func: "眼球運動（上斜筋：眼球を内下方へ回旋）",
-        symptom: "複視（下内側視障害・階段の下りが怖い）",
-        hint: "上斜筋のみを支配。唯一「脳幹の背側」から出る脳神経！"
-      },
-      {
-        id: "cn05", num: "Ⅴ", name: "三叉神経",
-        category: "混合（知覚・運動）", typeKey: "mixed", parasympathetic: false,
-        foramen: "V1:上眼窩裂 / V2:正円孔 / V3:卵円孔",
-        func: "顔面・角膜の知覚、舌前2/3の一般知覚、咀嚼筋の運動",
-        symptom: "顔面知覚低下・咀嚼筋麻痺・角膜反射消失",
-        hint: "眼神経(V1)・上顎神経(V2)・下顎神経(V3)の3枝。咀嚼筋（咬筋・側頭筋）を支配。"
-      },
-      {
-        id: "cn06", num: "Ⅵ", name: "外転神経",
-        category: "運動のみ", typeKey: "motor", parasympathetic: false,
-        foramen: "上眼窩裂",
-        func: "眼球運動（外側直筋：眼球の外転）",
-        symptom: "内斜視（眼球の外転障害）・複視",
-        hint: "外側直筋のみを支配。障害されると目が外を向けず「内斜視」になる。"
-      },
-      {
-        id: "cn07", num: "Ⅶ", name: "顔面神経",
-        category: "混合（副交感あり）", typeKey: "mixed", parasympathetic: true,
-        foramen: "内耳孔 → 茎乳突孔",
-        func: "顔面表情筋の運動、舌前2/3の味覚、涙腺・唾液腺分泌",
-        symptom: "顔面表情筋麻痺（ベル麻痺・兎眼）・舌前2/3味覚障害・聴覚過敏",
-        hint: "副交感（みなとく）の1つ。末梢性麻痺では額のしわ寄せもできなくなる！"
-      },
-      {
-        id: "cn08", num: "Ⅷ", name: "内耳神経",
-        category: "感覚のみ", typeKey: "sensory", parasympathetic: false,
-        foramen: "内耳孔",
-        func: "聴覚（蝸牛神経）・平衡覚（前庭神経）",
-        symptom: "感音性難聴・耳鳴り・めまい・眼振",
-        hint: "前庭蝸牛神経とも呼ばれる。顔面神経と同じ「内耳孔」を通過する。"
-      },
-      {
-        id: "cn09", num: "Ⅸ", name: "舌咽神経",
-        category: "混合（副交感あり）", typeKey: "mixed", parasympathetic: true,
-        foramen: "頸静脈孔",
-        func: "咽頭筋運動、舌後1/3の味覚・知覚、耳下腺分泌、咽頭反射求心路",
-        symptom: "嚥下障害・咽頭反射消失・舌後1/3味覚障害",
-        hint: "副交感（みなとく）の1つ。「耳下腺」の分泌と舌後1/3の味覚が超頻出！"
-      },
-      {
-        id: "cn10", num: "Ⅹ", name: "迷走神経",
-        category: "混合（副交感あり）", typeKey: "mixed", parasympathetic: true,
-        foramen: "頸静脈孔",
-        func: "軟口蓋・咽頭・喉頭筋運動、胸腹部内臓の副交感神経支配",
-        symptom: "嚥下障害・嗄声（反回神経麻痺）・カーテン徴候",
-        hint: "副交感（みなとく）の主役。障害時は軟口蓋が健側へ引かれる「カーテン徴候」。"
-      },
-      {
-        id: "cn11", num: "Ⅺ", name: "副神経",
-        category: "運動のみ", typeKey: "motor", parasympathetic: false,
-        foramen: "頸静脈孔",
-        func: "胸鎖乳突筋・僧帽筋の運動",
-        symptom: "胸鎖乳突筋・僧帽筋麻痺（首の回旋・肩挙上困難）",
-        hint: "Ⅸ・Ⅹと同じ頸静脈孔を通過。肩をすくめる（僧帽筋）動きの検査で確認。"
-      },
-      {
-        id: "cn12", num: "Ⅻ", name: "舌下神経",
-        category: "運動のみ", typeKey: "motor", parasympathetic: false,
-        foramen: "舌下神経管",
-        func: "舌筋の運動",
-        symptom: "舌の萎縮・線維束性収縮・挺出時に患側へ偏位",
-        hint: "舌を「あっかんべー」と前に出すと、麻痺している側（患側）へ曲がる！"
-      }
+    /* =========================================================================
+       1. マスターデータ：ブロードマン11領野・12脳神経・舌・外眼筋
+       ========================================================================= */
+    const BRODMANN_DATA = [
+      { id:"b4",    num:"4野",       name:"一次運動野（中心前回）", lobe:"前頭葉", func:"対側の随意運動の指令（錐体路の起始）", symptom:"対側の片麻痺・痙縮", point:"中心溝（ローランド溝）のすぐ前！中心前回に位置する。" },
+      { id:"b6",    num:"6野",       name:"運動前野・補足運動野",   lobe:"前頭葉", func:"運動の企画・準備・協調・姿勢制御", symptom:"肢節運動失行・両手協調障害", point:"4野のすぐ前方に位置し、複雑な運動プログラムを作る。" },
+      { id:"b9",    num:"9・10・46野", name:"前頭前野（前頭連合野）", lobe:"前頭葉", func:"思考・計画・実行機能・意欲・情動制御", symptom:"遂行機能障害・意欲低下・脱抑制", point:"前頭葉の最前部。人間らしい高次の判断・計画を担う。" },
+      { id:"b44",   num:"44・45野",  name:"ブローカ野（運動性言語野）", lobe:"前頭葉", func:"発話・言葉の表出（優位半球＝通常左）", symptom:"ブローカ失語（非流暢・復唱障害・理解は比較的良好）", point:"前頭葉の下前頭回！側頭葉（22野）と混同しないこと！" },
+      { id:"b312",  num:"3・1・2野", name:"一次体性感覚野（中心後回）", lobe:"頭頂葉", func:"対側の触圧覚・深部感覚・温痛覚の受容", symptom:"対側の感覚障害（表在・深部）", point:"中心溝のすぐ後ろ！中心後回に位置する。" },
+      { id:"b57",   num:"5・7野",    name:"頭頂連合野",             lobe:"頭頂葉", func:"体性感覚と視覚の統合・空間認知", symptom:"半側空間無視（劣位半球）・構成障害・着衣失行", point:"右（劣位）頭頂葉障害で左半側空間無視が起こりやすい！" },
+      { id:"b3940", num:"39・40野",  name:"角回(39)・縁上回(40)",   lobe:"頭頂葉", func:"視覚性言語（読み書き）・計算・観念運動行為", symptom:"ゲルストマン症候群(左角回)・観念運動失行(左縁上回)", point:"左角回障害＝失書・失算・左右失認・手指失認（ゲルストマン）。" },
+      { id:"b43",   num:"43野",      name:"一次味覚野",             lobe:"頭頂葉", func:"味覚情報の受容（中心後回下端〜島皮質）", symptom:"味覚低下・味覚異常", point:"中心後回の最下端（外側溝の上縁付近）に位置する。" },
+      { id:"b4142", num:"41・42野",  name:"一次聴覚野（横側頭回）", lobe:"側頭葉", func:"聴覚情報の受容（両側性支配）", symptom:"両側障害で皮質聾（一側では軽度難聴にとどまる）", point:"外側溝（シルビウス溝）の下縁、上側頭回の上面にある。" },
+      { id:"b22",   num:"22野",      name:"ウェルニッケ野（感覚性言語野）", lobe:"側頭葉", func:"聴覚性言語理解（優位半球＝通常左）", symptom:"ウェルニッケ失語（流暢だが錯語・理解障害著明）", point:"側頭葉の上側頭回後部！ブローカ野（前頭葉）と対比して暗記。" },
+      { id:"b17",   num:"17野",      name:"一次視覚野（鳥距溝周囲）", lobe:"後頭葉", func:"視覚情報の受容（※主に大脳内側面）", symptom:"対側の同名半盲（黄斑回避を伴うことが多い）", point:"後頭極〜内側面（鳥距溝周囲）に位置する。" }
     ];
 
-    // タブ②「特徴別 集めチャレンジ」全4問定義
-    const COLLECT_QUESTIONS = [
-      {
-        title: "純粋な感覚神経（感覚のみ）",
-        need: 3,
-        totalCards: 6,
-        correctIds: ["cn01", "cn02", "cn08"],
-        mnemonic: "ヒント：1・2・8＝い・に・や！（Ⅰ嗅・Ⅱ視・Ⅷ内耳）"
-      },
-      {
-        title: "眼球運動を支配する脳神経",
-        need: 3,
-        totalCards: 6,
-        correctIds: ["cn03", "cn04", "cn06"],
-        mnemonic: "ヒント：3・4・6＝見ろよ！（Ⅲ動眼・Ⅳ滑車・Ⅵ外転）"
-      },
-      {
-        title: "頸静脈孔を通過する脳神経",
-        need: 3,
-        totalCards: 6,
-        correctIds: ["cn09", "cn10", "cn11"],
-        mnemonic: "ヒント：9・10・11の連続！（Ⅸ舌咽・Ⅹ迷走・Ⅺ副）"
-      },
-      {
-        title: "副交感神経線維を含む脳神経",
-        need: 4,
-        totalCards: 8,
-        correctIds: ["cn03", "cn07", "cn09", "cn10"],
-        mnemonic: "ヒント：3・7・9・10＝みなとく！（Ⅲ動眼・Ⅶ顔面・Ⅸ舌咽・Ⅹ迷走）"
-      }
+    const CN_DATA = [
+      { id:"cn1",  num:"Ⅰ",  name:"嗅神経",   origin:"大脳", type:"感覚", para:false, hole:"篩骨篩板", organ:"👃 鼻へ",   func:"嗅覚（におい）", symptom:"嗅覚低下・脱失", trick:"視神経とともに大脳から直接出る感覚神経。" },
+      { id:"cn2",  num:"Ⅱ",  name:"視神経",   origin:"大脳", type:"感覚", para:false, hole:"視神経管", organ:"👁️ 目へ",   func:"視覚（対光反射の求心路）", symptom:"視力低下・視野欠損（半盲）", trick:"対光反射の求心路はⅡ視神経、遠心路はⅢ動眼神経！" },
+      { id:"cn3",  num:"Ⅲ",  name:"動眼神経", origin:"中脳", type:"運動", para:true,  hole:"上眼窩裂", organ:"👁️ 目へ",   func:"外眼筋4筋・上眼瞼挙筋・瞳孔括約筋(縮瞳)・毛様体筋", symptom:"眼瞼下垂・外斜視・散瞳・対光反射消失", trick:"副交感線維を含む！外転・上斜筋以外の外眼筋を支配。" },
+      { id:"cn4",  num:"Ⅳ",  name:"滑車神経", origin:"中脳", type:"運動", para:false, hole:"上眼窩裂", organ:"👁️ 目へ",   func:"上斜筋（眼球の内旋・下転）", symptom:"下方視（階段降り）での複視・代償性斜頸", trick:"脳幹の「背側」から出る唯一の脳神経！（SO4）" },
+      { id:"cn5",  num:"Ⅴ",  name:"三叉神経", origin:"橋",   type:"混合", para:false, hole:"上眼窩裂/正円孔/卵円孔", organ:"😊 顔全体へ", func:"顔面感覚・角膜反射求心路・舌前2/3一般知覚・咀嚼筋", symptom:"顔面感覚障害・咀嚼筋麻痺・角膜反射消失", trick:"副交感線維は含まない！舌前2/3の「味覚」はⅦ顔面！" },
+      { id:"cn6",  num:"Ⅵ",  name:"外転神経", origin:"橋",   type:"運動", para:false, hole:"上眼窩裂", organ:"👁️ 目へ",   func:"外側直筋（眼球の外転）", symptom:"内斜視・水平複視", trick:"頭蓋内圧亢進で最も障害されやすい（LR6）。" },
+      { id:"cn7",  num:"Ⅶ",  name:"顔面神経", origin:"橋",   type:"混合", para:true,  hole:"内耳孔→茎乳突孔", organ:"😊 顔全体へ", func:"表情筋・角膜反射遠心路・舌前2/3味覚・涙腺/顎下/舌下腺", symptom:"顔面神経麻痺（閉眼不能・口角下垂）・味覚障害", trick:"副交感線維あり！舌前2/3の『味覚』は顔面神経（鼓索神経）。" },
+      { id:"cn8",  num:"Ⅷ",  name:"内耳神経", origin:"橋",   type:"感覚", para:false, hole:"内耳孔", organ:"👂 耳へ",   func:"聴覚（蝸牛神経）・平衡覚（前庭神経）", symptom:"感音難聴・めまい・眼振", trick:"純感覚神経（Ⅰ・Ⅱ・Ⅷの3つ）。" },
+      { id:"cn9",  num:"Ⅸ",  name:"舌咽神経", origin:"延髄", type:"混合", para:true,  hole:"頸静脈孔", organ:"👅 舌・喉へ", func:"舌後1/3知覚と味覚・嚥下反射求心路・頸動脈洞反射求心路・耳下腺", symptom:"嚥下障害・咽頭反射低下・舌後1/3味覚障害", trick:"副交感線維あり！耳下腺はⅨ舌咽、顎下/舌下腺はⅦ顔面。" },
+      { id:"cn10", num:"Ⅹ",  name:"迷走神経", origin:"延髄", type:"混合", para:true,  hole:"頸静脈孔", organ:"🫀 内臓へ", func:"咽頭/喉頭筋(反回神経)・胸腹部内臓の副交感支配", symptom:"嗄声（反回神経麻痺）・嚥下障害・カーテン徴候", trick:"副交感神経の主役！嚥下反射の遠心路・徐脈。" },
+      { id:"cn11", num:"Ⅺ",  name:"副神経",   origin:"延髄", type:"運動", para:false, hole:"頸静脈孔", organ:"💪 首・背中へ", func:"胸鎖乳突筋・僧帽筋の運動", symptom:"肩の挙上困難・頭部の対側回旋障害", trick:"純運動神経。延髄と上位頸髄から起始する。" },
+      { id:"cn12", num:"Ⅻ",  name:"舌下神経", origin:"延髄", type:"運動", para:false, hole:"舌下神経管", organ:"👅 舌・喉へ", func:"内舌筋・外舌筋の運動", symptom:"舌の萎縮・挺出時に「患側」へ偏位", trick:"超頻出！舌下神経麻痺では舌を出すと『患側』へ曲がる！" }
     ];
 
-    /**
-     * =========================================================================
-     * 2. ストレージ・サウンド・ユーティリティ
-     * =========================================================================
-     */
-    const STORAGE_WEAK_KEY = "ot_cranial_weak_v1";
-    const STORAGE_BEST_KEY = "ot_cranial_best_v1";
+    const TONGUE_PARTS = {
+      ant_sens: { name:"舌 前2/3（一般知覚）", tag:"Ⅴ 三叉神経（下顎神経）", desc:"舌の前2/3の触覚・痛覚・温度覚を支配する（舌神経）。", point:"味覚ではなく『一般知覚』が三叉神経！" },
+      ant_taste:{ name:"舌 前2/3（味覚）",     tag:"Ⅶ 顔面神経（鼓索神経）", desc:"舌の前2/3の味覚（甘味・塩味など）を支配する。", point:"国試最頻出ひっかけ！前2/3の味覚は『顔面神経』！" },
+      post_both:{ name:"舌 後1/3（知覚・味覚）", tag:"Ⅸ 舌咽神経", desc:"舌の後ろ1/3の一般知覚と味覚の両方を支配する。", point:"後1/3は知覚も味覚もまとめて『舌咽神経』！" },
+      motor:    { name:"舌の運動（内・外舌筋）", tag:"Ⅻ 舌下神経", desc:"舌を突き出したり動かしたりする運動を支配する。", point:"麻痺すると健側のオトガイ舌筋に押され、舌は『患側』へ偏位する！" }
+    };
+
+    const EYE_MUSCLES = {
+      so: { name:"上斜筋（SO4）",     tag:"Ⅳ 滑車神経", desc:"眼球の内旋・下転・外転に働く。階段を降りるときに重要。", point:"覚え方『SO4（エスオーフォー）』！脳幹背側から出る唯一の脳神経。" },
+      lr: { name:"外側直筋（LR6）",   tag:"Ⅵ 外転神経", desc:"眼球を外側（耳側）へ引く（外転）。", point:"覚え方『LR6（エルアールシックス）』！麻痺すると内斜視になる。" },
+      sr: { name:"上直筋（Ⅲ動眼）",   tag:"Ⅲ 動眼神経", desc:"眼球の上転・内転・内旋に働く。", point:"SO4・LR6以外の4つの外眼筋はすべて動眼神経支配！" },
+      ir: { name:"下直筋（Ⅲ動眼）",   tag:"Ⅲ 動眼神経", desc:"眼球の下転・内転・外旋に働く。", point:"動眼神経麻痺では外斜視・眼瞼下垂・散瞳が生じる。" },
+      mr: { name:"内側直筋（Ⅲ動眼）", tag:"Ⅲ 動眼神経", desc:"眼球を内側（鼻側）へ引く（内転・輻輳）。", point:"麻痺すると外側直筋に引かれて外斜視になる。" },
+      io: { name:"下斜筋（Ⅲ動眼）",   tag:"Ⅲ 動眼神経", desc:"眼球の外旋・上転・外転に働く。", point:"上斜筋はⅣ滑車だが、下斜筋はⅢ動眼神経！" }
+    };
+
+    /* =========================================================================
+       2. クイズ・マッチング・仕分け・グループお題データ
+       ========================================================================= */
+    const VQUIZ_BROD = [
+      { id:"vb1", svg:"brod", target:"b4",    prompt:"対側の随意運動を司る「一次運動野（4野・中心前回）」をタップ！", hint:"中心溝（ローランド溝）のすぐ前が4野（一次運動野）！" },
+      { id:"vb2", svg:"brod", target:"b312",  prompt:"対側の体性感覚を受け取る「一次体性感覚野（3・1・2野）」をタップ！", hint:"中心溝のすぐ後ろ（中心後回）が3・1・2野！" },
+      { id:"vb3", svg:"brod", target:"b44",   prompt:"発話（運動性言語）を司る「ブローカ野（44・45野）」をタップ！", hint:"前頭葉の下前頭回に位置するのがブローカ野。" },
+      { id:"vb4", svg:"brod", target:"b22",   prompt:"言葉の理解（感覚性言語）を司る「ウェルニッケ野（22野）」をタップ！", hint:"側頭葉の上側頭回後部に位置するのがウェルニッケ野。" },
+      { id:"vb5", svg:"brod", target:"b17",   prompt:"視覚情報を受け取る「一次視覚野（17野）」をタップ！", hint:"後頭葉の最後方（鳥距溝周囲）が17野！" },
+      { id:"vb6", svg:"brod", target:"b57",   prompt:"劣位半球障害で半側空間無視を起こす「頭頂連合野（5・7野）」をタップ！", hint:"一次体性感覚野の後方に広がる頭頂葉領域。" }
+    ];
+
+    const VQUIZ_CN = [
+      { id:"vc1", svg:"cn",     target:"cn4",      prompt:"脳幹の背側から出る唯一の脳神経「滑車神経（Ⅳ）」をタップ！", hint:"中脳から出て上斜筋（SO4）を支配するⅣ滑車神経。" },
+      { id:"vc2", svg:"cn",     target:"cn7",      prompt:"表情筋と舌前2/3の味覚を支配する「顔面神経（Ⅶ）」をタップ！", hint:"橋から出て顔面へ向かうⅦ顔面神経。" },
+      { id:"vc3", svg:"cn",     target:"cn10",     prompt:"胸腹部内臓の副交感支配の主役「迷走神経（Ⅹ）」をタップ！", hint:"延髄から出て内臓へ向かうⅩ迷走神経。" },
+      { id:"vc4", svg:"cn",     target:"cn12",     prompt:"麻痺すると舌が患側へ偏位する「舌下神経（Ⅻ）」をタップ！", hint:"延髄から出て舌の運動を支配するⅫ舌下神経。" },
+      { id:"vc5", svg:"tongue", target:"ant_taste",prompt:"舌の「前2/3の味覚（顔面神経）」の領域をタップ！", hint:"前2/3の味覚はⅦ顔面神経（鼓索神経）！" },
+      { id:"vc6", svg:"tongue", target:"post_both",prompt:"舌咽神経（Ⅸ）が知覚と味覚の両方を支配する領域をタップ！", hint:"舌の後1/3は知覚も味覚もⅨ舌咽神経！" }
+    ];
+
+    const MATCH_ITEMS = [
+      // コース1：12脳神経×主な作用（12ペア）
+      ...CN_DATA.map(c => ({ id:`m_act_${c.id}`, course:"act", cat:"12脳神経×作用", left:`${c.num} ${c.name}`, right:c.func, hint:c.trick })),
+      // コース2：12脳神経×起始＆孔（10ペア）
+      { id:"m_ori_1",  course:"ori", cat:"起始＆通過孔", left:"Ⅰ 嗅神経",   right:"大脳起始 ／ 篩骨篩板", hint:"大脳から直接出て篩骨篩板を通過。" },
+      { id:"m_ori_2",  course:"ori", cat:"起始＆通過孔", left:"Ⅱ 視神経",   right:"大脳起始 ／ 視神経管", hint:"大脳（間脳）起始・視神経管を通過。" },
+      { id:"m_ori_3",  course:"ori", cat:"起始＆通過孔", left:"Ⅲ 動眼神経", right:"中脳起始 ／ 上眼窩裂（副交感あり）", hint:"中脳から起始（Ⅲ・Ⅳ）。" },
+      { id:"m_ori_4",  course:"ori", cat:"起始＆通過孔", left:"Ⅳ 滑車神経", right:"中脳（背側）起始 ／ 上眼窩裂", hint:"脳幹の背側から出る唯一の脳神経！" },
+      { id:"m_ori_5",  course:"ori", cat:"起始＆通過孔", left:"Ⅴ 三叉神経", right:"橋起始 ／ 上眼窩裂・正円孔・卵円孔", hint:"橋から起始（Ⅴ・Ⅵ・Ⅶ・Ⅷ）。" },
+      { id:"m_ori_6",  course:"ori", cat:"起始＆通過孔", left:"Ⅵ 外転神経", right:"橋起始 ／ 上眼窩裂（LR6）", hint:"橋から起始し外側直筋を支配。" },
+      { id:"m_ori_7",  course:"ori", cat:"起始＆通過孔", left:"Ⅶ 顔面神経", right:"橋起始 ／ 内耳孔→茎乳突孔", hint:"内耳神経とともに内耳孔へ入る。" },
+      { id:"m_ori_8",  course:"ori", cat:"起始＆通過孔", left:"Ⅷ 内耳神経", right:"橋起始 ／ 内耳孔（純感覚）", hint:"聴覚と平衡覚を伝える純感覚神経。" },
+      { id:"m_ori_9",  course:"ori", cat:"起始＆通過孔", left:"Ⅸ・Ⅹ・Ⅺ",   right:"延髄起始 ／ 頸静脈孔を通過", hint:"舌咽・迷走・副神経はまとめて頸静脈孔！" },
+      { id:"m_ori_10", course:"ori", cat:"起始＆通過孔", left:"Ⅻ 舌下神経", right:"延髄起始 ／ 舌下神経管", hint:"延髄から起始し舌下神経管を通過。" },
+      // コース3：ブロードマン領野×機能・症状（10ペア）
+      ...BRODMANN_DATA.slice(0, 10).map(b => ({ id:`m_br_${b.id}`, course:"brod", cat:"ブロードマン領野", left:`${b.num}（${b.lobe}）`, right:`${b.name}：${b.symptom}`, hint:b.point }))
+    ];
+
+    const SORT_COMP = CN_DATA.map(c => ({
+      id:`sc_${c.id}`, cat:c.origin + "起始", text:`${c.num} ${c.name}`, answer:c.type,
+      hint:`${c.num} ${c.name}は【${c.type}】神経（${c.func}）。`
+    }));
+
+    const SORT_TRICK = [
+      { id:"st01", cat:"起始",     text:"滑車神経は脳幹の背側から出る唯一の脳神経である。", answer:true,  hint:"Ⅳ滑車神経は中脳の背側から出る唯一の脳神経！" },
+      { id:"st02", cat:"舌支配",   text:"舌の前2/3の味覚は三叉神経が支配する。", answer:false, hint:"前2/3の味覚は『顔面神経（鼓索神経）』！三叉神経は一般知覚。" },
+      { id:"st03", cat:"副交感",   text:"副交感神経線維を含む脳神経はⅢ・Ⅴ・Ⅶ・Ⅹである。", answer:false, hint:"語呂『港（3・7・9・10）』＝Ⅲ・Ⅶ・Ⅸ・Ⅹ！Ⅴ三叉は含まない。" },
+      { id:"st04", cat:"機能局在", text:"一次運動野は中心後回（3・1・2野）にある。", answer:false, hint:"一次運動野は『中心前回（4野）』！中心後回は一次体性感覚野。" },
+      { id:"st05", cat:"機能局在", text:"ブローカ野は側頭葉の22野にある。", answer:false, hint:"ブローカ野は『前頭葉の44・45野』！側頭葉22野はウェルニッケ野。" },
+      { id:"st06", cat:"舌支配",   text:"舌下神経麻痺では舌を挺出すると健側へ偏位する。", answer:false, hint:"健側のオトガイ舌筋に押されるため『患側』へ偏位する！" },
+      { id:"st07", cat:"外眼筋",   text:"外側直筋は滑車神経（Ⅳ）が支配する。", answer:false, hint:"外側直筋は『外転神経（LR6）』！滑車神経は上斜筋（SO4）。" },
+      { id:"st08", cat:"機能局在", text:"一次視覚野は後頭葉の17野（鳥距溝周囲）である。", answer:true,  hint:"後頭葉17野が一次視覚野。一側障害で対側の同名半盲。" },
+      { id:"st09", cat:"反射",     text:"角膜反射の求心路は三叉神経、遠心路は顔面神経である。", answer:true,  hint:"角膜に触れる(Ⅴ)→まばたき(Ⅶ眼輪筋)。" },
+      { id:"st10", cat:"反射",     text:"対光反射の求心路は動眼神経、遠心路は視神経である。", answer:false, hint:"逆！求心路＝Ⅱ視神経、遠心路＝Ⅲ動眼神経（副交感）。" },
+      { id:"st11", cat:"機能局在", text:"一次聴覚野は側頭葉の41・42野（横側頭回）である。", answer:true,  hint:"外側溝の下縁、上側頭回の上面に位置する。" },
+      { id:"st12", cat:"唾液腺",   text:"耳下腺の分泌を支配するのは舌咽神経（Ⅸ）である。", answer:true,  hint:"耳下腺＝Ⅸ舌咽神経、顎下腺・舌下腺・涙腺＝Ⅶ顔面神経。" },
+      { id:"st13", cat:"起始",     text:"顔面神経と内耳神経はともに延髄から起始する。", answer:false, hint:"Ⅴ・Ⅵ・Ⅶ・Ⅷは『橋』から起始する！延髄はⅨ〜Ⅻ。" },
+      { id:"st14", cat:"機能局在", text:"左角回（39野）の障害でゲルストマン症候群が生じる。", answer:true,  hint:"失書・失算・左右失認・手指失認の4徴候。" },
+      { id:"st15", cat:"純感覚",   text:"純粋な感覚神経はⅠ嗅神経・Ⅱ視神経・Ⅷ内耳神経の3つである。", answer:true,  hint:"この3つだけが純感覚神経！" },
+      { id:"st16", cat:"通過孔",   text:"舌咽神経・迷走神経・副神経はすべて頸静脈孔を通過する。", answer:true,  hint:"Ⅸ・Ⅹ・Ⅺの3つが頸静脈孔を通過する。" }
+    ];
+
+    const GROUP_TOPICS = [
+      { q: "「ブローカ失語」と「ウェルニッケ失語」の違いを、責任病巣（葉・ブロードマン番号）と発話・理解の特徴で説明しよう！", a: "<strong>ブローカ失語</strong>は<strong>前頭葉（44・45野）</strong>の障害で、理解は比較的保たれるが発話が非流暢になります。<strong>ウェルニッケ失語</strong>は<strong>側頭葉（22野）</strong>の障害で、発話は流暢ですが錯語が多く言語理解が著しく障害されます。" },
+      { q: "舌の神経支配を「前2/3の知覚」「前2/3の味覚」「後1/3」「運動」の4つに分けて、30秒で言ってみよう！", a: "前2/3の一般知覚＝<strong>Ⅴ三叉神経</strong>、前2/3の味覚＝<strong>Ⅶ顔面神経（鼓索神経）</strong>、後1/3の知覚・味覚＝<strong>Ⅸ舌咽神経</strong>、舌の運動＝<strong>Ⅻ舌下神経</strong>（麻痺で患側偏位）です。" },
+      { q: "「副交感神経を含む4つの脳神経」と、それぞれがどこに働くか（瞳孔・涙/唾液・耳下腺・内臓）をセットで説明しよう！", a: "語呂「港（3・7・9・10）」：<strong>Ⅲ動眼</strong>（縮瞳・近方調節）、<strong>Ⅶ顔面</strong>（涙腺・顎下/舌下腺）、<strong>Ⅸ舌咽</strong>（耳下腺）、<strong>Ⅹ迷走</strong>（心臓・気管支・消化管など胸腹部内臓）です。" }
+    ];
+
+    /* =========================================================================
+       3. ストレージ・効果音・ユーティリティ
+       ========================================================================= */
+    const STORAGE_KEY = "ot_cranial_nerve_v2";
+    const RANK_WEIGHT = { S: 3, A: 2, B: 1 };
 
     let soundOn = true;
     let audioCtx = null;
@@ -1134,12 +984,8 @@
     function playSound(type) {
       if (!soundOn) return;
       try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
         const now = audioCtx.currentTime;
         const tone = (freq, dur, wave, vol, delay = 0) => {
           const osc = audioCtx.createOscillator();
@@ -1148,804 +994,930 @@
           osc.frequency.setValueAtTime(freq, now + delay);
           gain.gain.setValueAtTime(vol, now + delay);
           gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + delay);
-          osc.stop(now + delay + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + delay); osc.stop(now + delay + dur);
         };
-
-        if (type === "tap") {
-          tone(540, 0.05, "sine", 0.06);
-        } else if (type === "ok") {
-          tone(659.25, 0.1, "sine", 0.12, 0);
-          tone(880.0, 0.18, "sine", 0.13, 0.07);
-        } else if (type === "ng") {
-          tone(210, 0.16, "sawtooth", 0.1, 0);
-          tone(165, 0.2, "sawtooth", 0.1, 0.09);
-        } else if (type === "clear") {
-          tone(523.25, 0.11, "sine", 0.12, 0);
-          tone(659.25, 0.11, "sine", 0.12, 0.09);
-          tone(783.99, 0.11, "sine", 0.12, 0.18);
-          tone(1046.5, 0.34, "sine", 0.14, 0.27);
-        }
+        if (type === "tap") tone(540, 0.05, "sine", 0.06);
+        else if (type === "ok") { tone(660, 0.09, "sine", 0.12, 0); tone(990, 0.14, "sine", 0.12, 0.06); }
+        else if (type === "ng") { tone(210, 0.15, "sawtooth", 0.1, 0); tone(160, 0.2, "sawtooth", 0.1, 0.09); }
+        else if (type === "clear") { tone(523, 0.11, "sine", 0.12, 0); tone(659, 0.11, "sine", 0.12, 0.09); tone(784, 0.11, "sine", 0.12, 0.18); tone(1046, 0.34, "sine", 0.14, 0.27); }
       } catch (e) {}
     }
 
-    function getWeakIds() {
+    function loadStorage() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_WEAK_KEY) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          records: (raw.records && typeof raw.records === "object") ? raw.records : {},
+          weakMatchIds: Array.isArray(raw.weakMatchIds) ? raw.weakMatchIds : [],
+          weakSortCompIds: Array.isArray(raw.weakSortCompIds) ? raw.weakSortCompIds : [],
+          weakSortTrickIds: Array.isArray(raw.weakSortTrickIds) ? raw.weakSortTrickIds : [],
+          studyCount: Number(raw.studyCount) || 0
+        };
+      } catch (e) { return { records: {}, weakMatchIds: [], weakSortCompIds: [], weakSortTrickIds: [], studyCount: 0 }; }
     }
 
-    function saveWeakIds(ids) {
+    function saveStorage(d) {
       try {
-        localStorage.setItem(STORAGE_WEAK_KEY, JSON.stringify([...new Set(ids)]));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          records: d.records,
+          weakMatchIds: [...new Set(d.weakMatchIds)],
+          weakSortCompIds: [...new Set(d.weakSortCompIds)],
+          weakSortTrickIds: [...new Set(d.weakSortTrickIds)],
+          studyCount: d.studyCount || 0
+        }));
       } catch (e) {}
     }
 
-    function addWeakId(id) {
-      const list = getWeakIds();
-      if (!list.includes(id)) {
-        list.push(id);
-        saveWeakIds(list);
+    function saveRecord(key, sec, rank) {
+      const st = loadStorage();
+      st.studyCount = (st.studyCount || 0) + 1;
+      const prev = st.records[key];
+      let isNew = false;
+      if (!prev) { st.records[key] = { bestTime: sec, bestRank: rank }; isNew = true; }
+      else {
+        if (sec < prev.bestTime) { prev.bestTime = sec; isNew = true; }
+        if ((RANK_WEIGHT[rank] || 0) > (RANK_WEIGHT[prev.bestRank] || 0)) prev.bestRank = rank;
       }
+      saveStorage(st);
+      return isNew;
     }
 
-    function removeWeakId(id) {
-      saveWeakIds(getWeakIds().filter(x => x !== id));
+    function addWeak(field, id) { const st = loadStorage(); if (!st[field].includes(id)) { st[field].push(id); saveStorage(st); } }
+    function removeWeak(field, id) { const st = loadStorage(); st[field] = st[field].filter(x => x !== id); saveStorage(st); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function calcRank(m) { return m === 0 ? "S" : (m <= 2 ? "A" : "B"); }
+    function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
+    /* =========================================================================
+       4. 状態管理
+       ========================================================================= */
+    const VQUIZ_COURSES = [
+      { id:"brod", label:"🧠 コースA：ブロードマン領野タップ（6問）", sub:"大脳外側面SVG上で該当領野を直接タップ" },
+      { id:"cn",   label:"⚡ コースB：12脳神経＆舌タップ（6問）", sub:"頭部＆脳底SVG・舌SVG上で該当神経・部位をタップ" }
+    ];
+
+    const MATCH_COURSES = [
+      { id:"act",  label:"⚡ 12脳神経×主な作用（12ペア）", sub:"Ⅰ嗅神経〜Ⅻ舌下神経の働きを完全制覇" },
+      { id:"ori",  label:"📍 12脳神経×起始＆通過孔（10ペア）", sub:"大脳・中脳・橋・延髄と頭蓋底の孔" },
+      { id:"brod", label:"🧠 ブロードマン領野×機能・症状（10ペア）", sub:"4・6・9/10/46・44/45・3/1/2・22・39/40・17野など" },
+      { id:"mix",  label:"🔀 ミックス10問", sub:"全32ペアから毎回ランダムに出題" }
+    ];
+
+    const SORT_COURSES = [
+      { id:"comp",  label:"⚡ 感覚・運動・混合 3択仕分け（12問）", sub:"Ⅰ〜Ⅻの脳神経の線維成分をスピード仕分け" },
+      { id:"trick", label:"🎯 国試ひっかけ 〇✕仕分け（16問）", sub:"滑車背側・舌味覚・副交感4つ・ブローカ/ウェルニッケなど" }
+    ];
+
+    let activeTab = "visual";
+    let visualSub = "brod"; // brod | cn | mini | quiz
+    let showBrodNums = true;
+    let selectedBrodId = "b4";
+    let cnHighlight = "all"; // all | 感覚 | 運動 | 混合 | para | 大脳 | 中脳 | 橋 | 延髄
+    let selectedCnId = "cn3";
+    let miniMode = "tongue"; // tongue | eye
+    let selectedTongueId = "ant_taste";
+    let selectedEyeId = "so";
+
+    let selectedVQuizCourse = "brod";
+    let selectedMatchCourse = "act";
+    let selectedSortCourse = "comp";
+    let summaryFilter = "すべて";
+    let lastSession = null;
+
+    let timerInterval = null, startTime = 0, elapsedSec = 0;
+    let vqState = { courseId:"brod", questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+    let matchState = { courseId:"act", isWeakMode:false, playedList:[], batches:[], batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+    let sortState = { courseId:"comp", isWeakMode:false, weakField:"weakSortCompIds", questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+
+    function showScreen(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); document.getElementById(id).classList.add("active"); window.scrollTo({ top:0, behavior:"instant" }); }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function startTimer(elId) {
+      stopTimer(); startTime = performance.now(); elapsedSec = 0;
+      document.getElementById(elId).textContent = "0.0";
+      timerInterval = setInterval(() => { elapsedSec = (performance.now() - startTime) / 1000; document.getElementById(elId).textContent = elapsedSec.toFixed(1); }, 100);
     }
 
-    function getBestTimes() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_BEST_KEY) || "{}");
-      } catch (e) {
-        return {};
-      }
+    /* =========================================================================
+       5. タブ①-1：🧠 左大脳半球 ブロードマン領野マップSVG
+       ========================================================================= */
+    function buildBrodmannSvg(selId, showNum, isQuiz = false, fb = null) {
+      const strokeFor = (id, def) => (fb && fb.target === id) ? "#16a34a" : ((fb && fb.wrong === id) ? "#dc2626" : (selId === id ? "#0f172a" : def));
+      const swFor = (id) => (fb && (fb.target === id || fb.wrong === id)) ? 3.2 : (selId === id ? 2.8 : 1.3);
+      const fillFor = (id, base) => (fb && fb.target === id) ? "#dcfce7" : ((fb && fb.wrong === id) ? "#fee2e2" : base);
+      const txt = (num, short) => isQuiz ? "？" : (showNum ? num : short);
+
+      return `
+        <!-- 前後方向ガイド -->
+        <text x="16" y="18" font-size="9" font-weight="900" fill="#0369a1">◀ 前（おでこ側）</text>
+        <text x="364" y="18" text-anchor="end" font-size="9" font-weight="900" fill="#6b21a8">後（後頭部側） ▶</text>
+
+        <!-- 大脳外郭ベース -->
+        <path d="M 42 152 C 30 90, 82 34, 182 32 C 282 30, 344 76, 346 144 C 348 188, 314 212, 266 212 C 216 212, 166 226, 132 214 C 110 206, 108 184, 114 176 C 72 182, 48 172, 42 152 Z"
+              fill="#f8fafc" stroke="#334155" stroke-width="2.2" />
+
+        <!-- 1. 前頭葉（水色系）：9/10/46野・6野・4野・44/45野 -->
+        <g class="tap-part" data-part="b9">
+          <path d="M 44 150 C 34 100, 68 50, 126 40 L 122 128 L 86 130 L 82 164 C 58 166, 46 160, 44 150 Z"
+                fill="${fillFor("b9", "#e0f2fe")}" stroke="${strokeFor("b9", "#0284c7")}" stroke-width="${swFor("b9")}" />
+          <text x="78" y="106" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0c4a6e">${txt("9・10・46", "前頭前野")}</text>
+        </g>
+
+        <g class="tap-part" data-part="b6">
+          <path d="M 126 40 C 142 36, 158 34, 174 34 L 156 136 L 122 128 Z"
+                fill="${fillFor("b6", "#bae6fd")}" stroke="${strokeFor("b6", "#0284c7")}" stroke-width="${swFor("b6")}" />
+          <text x="144" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#0c4a6e">${txt("6野", "運動前")}</text>
+        </g>
+
+        <g class="tap-part" data-part="b4">
+          <path d="M 174 34 C 184 34, 192 34, 198 36 L 176 144 L 156 136 Z"
+                fill="${fillFor("b4", "#7dd3fc")}" stroke="${strokeFor("b4", "#0369a1")}" stroke-width="${swFor("b4")}" />
+          <text x="176" y="92" text-anchor="middle" font-size="9.5" font-weight="900" fill="#082f49">${txt("4野", "運動野")}</text>
+        </g>
+
+        <g class="tap-part" data-part="b44">
+          <path d="M 86 130 L 156 136 L 146 168 C 122 174, 98 172, 82 164 Z"
+                fill="${fillFor("b44", "#93c5fd")}" stroke="${strokeFor("b44", "#1d4ed8")}" stroke-width="${swFor("b44")}" />
+          <text x="120" y="155" text-anchor="middle" font-size="8.4" font-weight="900" fill="#1e3a8a">${txt("44・45野", "ブローカ")}</text>
+        </g>
+
+        <!-- 2. 頭頂葉（ピンク系）：3/1/2野・43野・5/7野・39/40野 -->
+        <g class="tap-part" data-part="b312">
+          <path d="M 198 36 C 210 38, 220 40, 228 42 L 204 134 L 176 144 Z"
+                fill="${fillFor("b312", "#fbcfe8")}" stroke="${strokeFor("b312", "#db2777")}" stroke-width="${swFor("b312")}" />
+          <text x="202" y="88" text-anchor="middle" font-size="8.8" font-weight="900" fill="#831843">${txt("3・1・2", "感覚野")}</text>
+        </g>
+
+        <g class="tap-part" data-part="b43">
+          <path d="M 176 144 L 204 134 L 200 156 L 170 162 Z"
+                fill="${fillFor("b43", "#f9a8d4")}" stroke="${strokeFor("b43", "#be185d")}" stroke-width="${swFor("b43")}" />
+          <text x="187" y="152" text-anchor="middle" font-size="8" font-weight="900" fill="#831843">${txt("43", "味覚")}</text>
+        </g>
+
+        <g class="tap-part" data-part="b57">
+          <path d="M 228 42 C 266 48, 294 64, 312 92 L 266 112 L 210 112 Z"
+                fill="${fillFor("b57", "#fce7f3")}" stroke="${strokeFor("b57", "#db2777")}" stroke-width="${swFor("b57")}" />
+          <text x="262" y="82" text-anchor="middle" font-size="9" font-weight="900" fill="#9d174d">${txt("5・7野", "頭頂連合")}</text>
+        </g>
+
+        <g class="tap-part" data-part="b3940">
+          <path d="M 210 112 L 266 112 L 298 144 L 258 164 L 202 152 Z"
+                fill="${fillFor("b3940", "#f5d0fe")}" stroke="${strokeFor("b3940", "#c026d3")}" stroke-width="${swFor("b3940")}" />
+          <text x="248" y="138" text-anchor="middle" font-size="8.6" font-weight="900" fill="#701a75">${txt("39・40野", "角回/縁上")}</text>
+        </g>
+
+        <!-- 3. 側頭葉（オレンジ・クリーム系）：41/42野・22野・その他側頭葉 -->
+        <path d="M 118 176 C 148 166, 200 154, 258 164 L 288 188 C 254 214, 166 226, 128 212 C 110 206, 110 184, 118 176 Z"
+              fill="#fef3c7" stroke="#d97706" stroke-width="1.3" />
+
+        <g class="tap-part" data-part="b4142">
+          <path d="M 150 166 L 214 156 L 212 180 L 148 186 Z"
+                fill="${fillFor("b4142", "#fde68a")}" stroke="${strokeFor("b4142", "#d97706")}" stroke-width="${swFor("b4142")}" />
+          <text x="182" y="175" text-anchor="middle" font-size="8.5" font-weight="900" fill="#92400e">${txt("41・42", "聴覚野")}</text>
+        </g>
+
+        <g class="tap-part" data-part="b22">
+          <path d="M 214 156 L 266 164 L 260 192 L 210 186 Z"
+                fill="${fillFor("b22", "#fdba74")}" stroke="${strokeFor("b22", "#ea580c")}" stroke-width="${swFor("b22")}" />
+          <text x="238" y="178" text-anchor="middle" font-size="8.6" font-weight="900" fill="#7c2d12">${txt("22野", "ウェルニッケ")}</text>
+        </g>
+
+        <!-- 4. 後頭葉（紫系）：17野 -->
+        <path d="M 312 92 C 336 112, 346 132, 344 156 C 340 182, 316 202, 286 206 L 266 164 L 298 144 Z"
+              fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3" />
+        <g class="tap-part" data-part="b17">
+          <path d="M 318 134 C 336 136, 346 146, 342 164 C 338 178, 324 190, 308 192 L 302 156 Z"
+                fill="${fillFor("b17", "#c4b5fd")}" stroke="${strokeFor("b17", "#6d28d9")}" stroke-width="${swFor("b17")}" />
+          <text x="324" y="166" text-anchor="middle" font-size="9" font-weight="900" fill="#4c1d95">${txt("17野", "視覚")}</text>
+        </g>
+
+        <!-- 3大溝（赤ピンク系の強調ライン） -->
+        <!-- 中心溝（ローランド溝） -->
+        <path d="M 198 36 Q 186 92, 174 148" fill="none" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round" />
+        <!-- 外側溝（シルビウス溝） -->
+        <path d="M 114 176 Q 176 156, 246 154" fill="none" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round" />
+        <!-- 頭頂後頭溝 -->
+        <path d="M 312 92 Q 294 134, 286 206" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="5,3" />
+
+        <!-- 溝のラベル -->
+        <text x="198" y="28" text-anchor="middle" font-size="8.2" font-weight="900" fill="#be123c">中心溝(ローランド溝)</text>
+        <text x="132" y="236" text-anchor="middle" font-size="8.2" font-weight="900" fill="#be123c">外側溝(シルビウス溝)</text>
+        <line x1="132" y1="224" x2="146" y2="168" stroke="#e11d48" stroke-width="1" stroke-dasharray="2,2" />
+        <text x="328" y="226" text-anchor="middle" font-size="8" font-weight="900" fill="#be123c">頭頂後頭溝</text>
+        <line x1="318" y1="216" x2="292" y2="196" stroke="#e11d48" stroke-width="1" stroke-dasharray="2,2" />
+
+        <!-- 葉の凡例 -->
+        <text x="18" y="256" font-size="8" font-weight="800" fill="#0369a1">■ 前頭葉</text>
+        <text x="104" y="256" font-size="8" font-weight="800" fill="#be185d">■ 頭頂葉</text>
+        <text x="190" y="256" font-size="8" font-weight="800" fill="#b45309">■ 側頭葉</text>
+        <text x="276" y="256" font-size="8" font-weight="800" fill="#6d28d9">■ 後頭葉</text>
+      `;
     }
 
-    function updateBestTime(key, sec) {
-      const data = getBestTimes();
-      const prev = data[key];
-      if (typeof prev !== "number" || sec < prev) {
-        data[key] = sec;
-        try {
-          localStorage.setItem(STORAGE_BEST_KEY, JSON.stringify(data));
-        } catch (e) {}
-        return true;
-      }
-      return false;
+    function renderBrodmannView() {
+      const btn = document.getElementById("brodNumToggle");
+      btn.classList.toggle("off", !showBrodNums);
+      btn.textContent = showBrodNums ? "🔢 領野番号 ON" : "🔢 領野番号 OFF";
+
+      const svg = document.getElementById("brodmannSvg");
+      svg.innerHTML = buildBrodmannSvg(selectedBrodId, showBrodNums, false, null);
+      svg.querySelectorAll(".tap-part").forEach(el => {
+        el.onclick = () => { playSound("tap"); selectedBrodId = el.dataset.part; renderBrodmannView(); };
+      });
+
+      const d = BRODMANN_DATA.find(x => x.id === selectedBrodId) || BRODMANN_DATA[0];
+      document.getElementById("brodmannDetailCard").innerHTML = `
+        <div class="detail-head">
+          <span class="detail-title">${escapeHtml(d.num)}：${escapeHtml(d.name)}</span>
+          <span class="pill-tag">${escapeHtml(d.lobe)}</span>
+        </div>
+        <div><strong>主な機能：</strong>${escapeHtml(d.func)}</div>
+        <div><strong>障害時の症状：</strong>${escapeHtml(d.symptom)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(d.point)}</div>
+      `;
     }
 
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
+    /* =========================================================================
+       6. タブ①-2：⚡ 12脳神経・頭部底面シルエット＆脳底マップSVG
+       ========================================================================= */
+    function isCnHighlighted(c) {
+      if (cnHighlight === "all") return true;
+      if (cnHighlight === "para") return c.para;
+      if (["感覚","運動","混合"].includes(cnHighlight)) return c.type === cnHighlight;
+      return c.origin === cnHighlight;
     }
 
-    /**
-     * =========================================================================
-     * 3. アプリ状態管理
-     * =========================================================================
-     */
-    let activeTab = "match";       // "match" | "collect" | "summary"
-    let selectedMode = "num_name"; // "num_name" | "category" | "foramen" | "symptom"
-    let lastPlayedType = "match";  // "match" | "weak" | "collect"
+    function buildCnMapSvg(selId, isQuiz = false, fb = null) {
+      const lbl = (c) => isQuiz ? `${c.num} ？` : `${c.num} ${c.name}`;
+      const colOf = (c) => {
+        if (fb && fb.target === c.id) return "#16a34a";
+        if (fb && fb.wrong === c.id) return "#dc2626";
+        if (c.type === "感覚") return "#2563eb";
+        if (c.type === "運動") return "#e11d48";
+        return "#0d9488";
+      };
 
-    // 共通タイマー
-    let timerInterval = null;
-    let startTime = 0;
-    let elapsedSec = 0;
+      // 12脳神経の座標（脳底の起始点 → 左右のラベルボックス）
+      const layout = [
+        // 右側配置（鼻・目・耳・首）
+        { id:"cn1",  side:"R", sx:196, sy:108, lx:278, ly:62,  grp:"👃 鼻へ" },
+        { id:"cn2",  side:"R", sx:198, sy:148, lx:278, ly:102, grp:"👁️ 目へ" },
+        { id:"cn3",  side:"R", sx:198, sy:174, lx:278, ly:142, grp:"👁️ 目へ" },
+        { id:"cn4",  side:"R", sx:204, sy:188, lx:278, ly:182, grp:"👁️ 目へ" },
+        { id:"cn6",  side:"R", sx:196, sy:224, lx:278, ly:222, grp:"👁️ 目へ" },
+        { id:"cn8",  side:"R", sx:210, sy:244, lx:278, ly:272, grp:"👂 耳へ" },
+        { id:"cn11", side:"R", sx:204, sy:292, lx:278, ly:332, grp:"💪 首・背中へ" },
+        // 左側配置（顔・舌・喉・内臓）
+        { id:"cn5",  side:"L", sx:166, sy:206, lx:12,  ly:122, grp:"😊 顔全体へ" },
+        { id:"cn7",  side:"L", sx:172, sy:232, lx:12,  ly:166, grp:"😊 顔全体へ" },
+        { id:"cn9",  side:"L", sx:172, sy:256, lx:12,  ly:228, grp:"👅 舌・喉へ" },
+        { id:"cn12", side:"L", sx:182, sy:280, lx:12,  ly:272, grp:"👅 舌・喉へ" },
+        { id:"cn10", side:"L", sx:172, sy:268, lx:12,  ly:332, grp:"🫀 内臓へ" }
+      ];
 
-    // タブ①（マッチング）状態
-    let matchState = {
-      isWeakMode: false,
-      playedList: [],
-      batches: [],
-      batchIndex: 0,
-      currentBatch: [],
-      selectedLeft: null,
-      selectedRight: null,
-      matchedInBatch: 0,
-      clearedTotal: 0,
-      missCount: 0,
-      combo: 0,
-      maxCombo: 0,
-      missedSet: new Set(),
-      hintTimer: null
-    };
-
-    // タブ②（特徴別集め）状態
-    let collectState = {
-      qIndex: 0,
-      cards: [],
-      selectedIds: new Set(),
-      retryCount: 0,
-      missedSet: new Set(),
-      isLocked: false
-    };
-
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    /**
-     * =========================================================================
-     * 4. トップ画面・まとめシート描画
-     * =========================================================================
-     */
-    function renderStartScreen() {
-      document.getElementById("tabMatchBtn").classList.toggle("active", activeTab === "match");
-      document.getElementById("tabCollectBtn").classList.toggle("active", activeTab === "collect");
-      document.getElementById("tabSummaryBtn").classList.toggle("active", activeTab === "summary");
-
-      document.getElementById("panelMatch").classList.toggle("active", activeTab === "match");
-      document.getElementById("panelCollect").classList.toggle("active", activeTab === "collect");
-      document.getElementById("panelSummary").classList.toggle("active", activeTab === "summary");
-
-      // 弱点復習ボタン
-      const validIds = CRANIAL_NERVES.map(n => n.id);
-      const weakIds = getWeakIds().filter(id => validIds.includes(id));
-      const weakBtn = document.getElementById("weakBtn");
-      if (weakIds.length > 0) {
-        weakBtn.style.display = "block";
-        document.getElementById("weakCount").textContent = String(weakIds.length);
-      } else {
-        weakBtn.style.display = "none";
-      }
-
-      // ベストタイム表示
-      const bests = getBestTimes();
-      const mBest = bests[`match_${selectedMode}`];
-      document.getElementById("matchBestRecord").textContent =
-        typeof mBest === "number"
-          ? `このモードのベストタイム：${mBest.toFixed(1)}秒`
-          : "まだクリア記録がありません";
-
-      const cBest = bests["collect_4q"];
-      document.getElementById("collectBestRecord").textContent =
-        typeof cBest === "number"
-          ? `特徴別チャレンジ ベストタイム：${cBest.toFixed(1)}秒`
-          : "まだクリア記録がありません";
-    }
-
-    function renderCheatSheet() {
-      const list = document.getElementById("cheatList");
-      list.innerHTML = CRANIAL_NERVES.map(n => {
-        const typeBadgeClass =
-          n.typeKey === "sensory" ? "badge-sensory" :
-          n.typeKey === "motor" ? "badge-motor" : "badge-mixed";
-        const typeLabel =
-          n.typeKey === "sensory" ? "感覚" :
-          n.typeKey === "motor" ? "運動" : "混合";
-        const paraBadge = n.parasympathetic
-          ? `<span class="badge badge-para">副交感あり</span>`
-          : "";
+      const nodesSvg = layout.map(pos => {
+        const c = CN_DATA.find(x => x.id === pos.id);
+        const hi = isQuiz ? true : isCnHighlighted(c);
+        const isSel = !isQuiz && selId === c.id;
+        const col = colOf(c);
+        const op = hi ? 1 : 0.22;
+        const boxX = pos.lx;
+        const lineEndX = pos.side === "R" ? boxX : boxX + 90;
 
         return `
-          <div class="cheat-card">
-            <div class="cheat-head">
-              <span class="cheat-name">${n.num} ${n.name}</span>
-              <div class="badge-group">
-                <span class="badge ${typeBadgeClass}">${typeLabel}</span>
-                ${paraBadge}
-              </div>
-            </div>
-            <div class="cheat-row"><strong>通過孔：</strong>${n.foramen}</div>
-            <div class="cheat-row"><strong>主な機能：</strong>${n.func}</div>
-            <div class="cheat-row"><strong>障害症状：</strong>${n.symptom}</div>
-            <div class="cheat-hint">💡 ${n.hint}</div>
-          </div>
+          <g class="tap-part" data-part="${c.id}" opacity="${op}">
+            <!-- 脳底からの神経線維＆引き出し線 -->
+            <circle cx="${pos.sx}" cy="${pos.sy}" r="${isSel ? 5.2 : 3.8}" fill="${col}" stroke="#ffffff" stroke-width="1.2" />
+            <path d="M ${pos.sx} ${pos.sy} L ${lineEndX} ${pos.ly + 14}" fill="none" stroke="${col}" stroke-width="${isSel ? 2.6 : 1.6}" />
+            <!-- ラベルボックス -->
+            <rect x="${boxX}" y="${pos.ly}" width="90" height="28" rx="8"
+                  fill="${isSel ? "#eff6ff" : "#ffffff"}"
+                  stroke="${isSel ? "#0f172a" : col}" stroke-width="${isSel ? 2.4 : 1.4}" />
+            <text x="${boxX + 45}" y="${pos.ly + 12}" text-anchor="middle" font-size="8.6" font-weight="900" fill="${col}">${lbl(c)}</text>
+            <text x="${boxX + 45}" y="${pos.ly + 23}" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">${isQuiz ? c.origin : pos.grp}</text>
+          </g>
         `;
       }).join("");
+
+      return `
+        <!-- 1. 人間の頭部底面シルエット（上部に鼻・左右に耳・下部に首と肩） -->
+        <g fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.6">
+          <!-- 肩・首 -->
+          <path d="M 118 408 C 122 364, 146 346, 158 340 L 158 310 L 222 310 L 222 340 C 234 346, 258 364, 262 408 Z" />
+          <!-- 左右の耳 -->
+          <ellipse cx="102" cy="192" rx="12" ry="26" />
+          <ellipse cx="278" cy="192" rx="12" ry="26" />
+          <!-- 頭部輪郭＋上部の鼻の突起 -->
+          <path d="M 176 48 Q 190 28, 204 48 C 254 58, 276 118, 274 192 C 272 268, 240 314, 190 316 C 140 314, 108 268, 106 192 C 104 118, 126 58, 176 48 Z" />
+        </g>
+        <text x="190" y="22" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b">▲ 鼻側（顔の前方）から見上げた頭部＆脳底図</text>
+
+        <!-- 2. 脳の底面（前頭葉・側頭葉・小脳） -->
+        <path d="M 190 78 C 154 70, 124 106, 124 166 C 124 218, 142 256, 168 270 L 212 270 C 238 256, 256 218, 256 166 C 256 106, 226 70, 190 78 Z"
+              fill="#fde6d8" stroke="#c27a68" stroke-width="1.6" />
+        <!-- 小脳（左右の縞） -->
+        <ellipse cx="156" cy="258" rx="30" ry="26" fill="#fed7aa" stroke="#c27a68" stroke-width="1.3" />
+        <ellipse cx="224" cy="258" rx="30" ry="26" fill="#fed7aa" stroke="#c27a68" stroke-width="1.3" />
+
+        <!-- 3. 脳幹（中脳・橋・延髄） -->
+        <!-- 嗅球・嗅索 -->
+        <rect x="176" y="100" width="6" height="44" rx="3" fill="#93c5fd" />
+        <rect x="198" y="100" width="6" height="44" rx="3" fill="#93c5fd" />
+        <!-- 視交叉 -->
+        <path d="M 174 148 L 206 160 M 206 148 L 174 160" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" />
+        <!-- 中脳 -->
+        <rect x="174" y="168" width="32" height="24" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2" />
+        <!-- 橋 -->
+        <ellipse cx="190" cy="216" rx="28" ry="22" fill="#fde68a" stroke="#b45309" stroke-width="1.4" />
+        <!-- 延髄 -->
+        <path d="M 174 238 L 206 238 L 200 304 L 180 304 Z" fill="#fed7aa" stroke="#b45309" stroke-width="1.4" />
+        <line x1="190" y1="238" x2="190" y2="304" stroke="#b45309" stroke-width="1" opacity="0.5" />
+
+        <!-- 4. 12脳神経の線維・ラベル -->
+        ${nodesSvg}
+
+        <!-- 下部凡例 -->
+        <text x="18" y="405" font-size="8" font-weight="900" fill="#2563eb">● 感覚(Ⅰ・Ⅱ・Ⅷ)</text>
+        <text x="140" y="405" font-size="8" font-weight="900" fill="#e11d48">● 運動(Ⅲ・Ⅳ・Ⅵ・Ⅺ・Ⅻ)</text>
+        <text x="278" y="405" font-size="8" font-weight="900" fill="#0d9488">● 混合(Ⅴ・Ⅶ・Ⅸ・Ⅹ)</text>
+      `;
     }
 
-    /**
-     * =========================================================================
-     * 5. タブ①：スピード・マッチング
-     * =========================================================================
-     */
-    function getLeftText(nerve, mode) {
-      if (mode === "num_name") return `第${nerve.num}脳神経`;
-      return `${nerve.num} ${nerve.name}`;
+    function renderCnMapView() {
+      const hlOpts = [
+        { k:"all",  l:"すべて" },
+        { k:"感覚", l:"🔵 感覚のみ(3)" },
+        { k:"運動", l:"🔴 運動のみ(5)" },
+        { k:"混合", l:"🟢 混合(4)" },
+        { k:"para", l:"🌙 副交感あり(ⅢⅦⅨⅩ)" }
+      ];
+      const chips = document.getElementById("cnHlChips"); chips.innerHTML = "";
+      hlOpts.forEach(o => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "hl-chip" + (cnHighlight === o.k ? " active" : ""); b.textContent = o.l;
+        b.onclick = () => { playSound("tap"); cnHighlight = o.k; renderCnMapView(); };
+        chips.appendChild(b);
+      });
+
+      const oriOpts = ["大脳", "中脳", "橋", "延髄"];
+      const oRow = document.getElementById("cnOriginRow"); oRow.innerHTML = "";
+      oriOpts.forEach(o => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "origin-btn" + (cnHighlight === o ? " active" : ""); b.textContent = `起始：${o}`;
+        b.onclick = () => { playSound("tap"); cnHighlight = (cnHighlight === o ? "all" : o); renderCnMapView(); };
+        oRow.appendChild(b);
+      });
+
+      const svg = document.getElementById("cnMapSvg");
+      svg.innerHTML = buildCnMapSvg(selectedCnId, false, null);
+      svg.querySelectorAll(".tap-part").forEach(el => {
+        el.onclick = () => { playSound("tap"); selectedCnId = el.dataset.part; renderCnMapView(); };
+      });
+
+      const c = CN_DATA.find(x => x.id === selectedCnId) || CN_DATA[0];
+      document.getElementById("cnDetailCard").innerHTML = `
+        <div class="detail-head">
+          <span class="detail-title">${c.num} ${escapeHtml(c.name)}（${escapeHtml(c.organ)}）</span>
+          <span class="pill-tag">${escapeHtml(c.origin)}起始・${escapeHtml(c.type)}${c.para ? "・副交感あり" : ""}</span>
+        </div>
+        <div><strong>主な作用：</strong>${escapeHtml(c.func)}（通過孔：${escapeHtml(c.hole)}）</div>
+        <div><strong>障害症状：</strong>${escapeHtml(c.symptom)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(c.trick)}</div>
+      `;
     }
 
-    function getRightText(nerve, mode) {
-      if (mode === "num_name") return nerve.name;
-      if (mode === "category") return nerve.category;
-      if (mode === "foramen") return nerve.foramen;
-      return nerve.symptom;
+    /* =========================================================================
+       7. タブ①-3：👅 舌の神経支配 ＆ 👀 外眼筋（SO4・LR6）ミニ図解
+       ========================================================================= */
+    function buildTongueSvg(selId, isQuiz = false, fb = null) {
+      const hi = (id, def) => (fb && fb.target === id) ? "#16a34a" : ((fb && fb.wrong === id) ? "#dc2626" : (selId === id ? "#0f172a" : def));
+      const sw = (id) => (fb && (fb.target === id || fb.wrong === id)) ? 3.2 : (selId === id ? 2.8 : 1.6);
+      const lbl = (t) => isQuiz ? "？" : t;
+
+      return `
+        <text x="180" y="18" text-anchor="middle" font-size="9.2" font-weight="900" fill="#334155">👅 舌の神経支配（各エリアをタップ）</text>
+
+        <!-- 後1/3（Ⅸ舌咽神経） -->
+        <g class="tap-part" data-part="post_both">
+          <path d="M 118 112 C 116 62, 146 34, 180 34 C 214 34, 244 62, 242 112 Q 180 124, 118 112 Z"
+                fill="#fde68a" stroke="${hi("post_both", "#d97706")}" stroke-width="${sw("post_both")}" />
+          <text x="180" y="74" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">${lbl("後1/3（知覚・味覚）")}</text>
+          <text x="180" y="90" text-anchor="middle" font-size="9" font-weight="900" fill="#b45309">${lbl("Ⅸ 舌咽神経")}</text>
+        </g>
+
+        <!-- 前2/3 左半分：一般知覚（Ⅴ三叉） -->
+        <g class="tap-part" data-part="ant_sens">
+          <path d="M 118 112 Q 150 118, 180 118 L 180 222 C 134 218, 116 174, 118 112 Z"
+                fill="#bae6fd" stroke="${hi("ant_sens", "#0284c7")}" stroke-width="${sw("ant_sens")}" />
+          <text x="148" y="158" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0c4a6e">${lbl("前2/3")}</text>
+          <text x="148" y="172" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0369a1">${lbl("一般知覚")}</text>
+          <text x="148" y="188" text-anchor="middle" font-size="9.2" font-weight="900" fill="#0c4a6e">${lbl("Ⅴ 三叉")}</text>
+        </g>
+
+        <!-- 前2/3 右半分：味覚（Ⅶ顔面） -->
+        <g class="tap-part" data-part="ant_taste">
+          <path d="M 180 118 Q 210 118, 242 112 C 244 174, 226 218, 180 222 Z"
+                fill="#fbcfe8" stroke="${hi("ant_taste", "#db2777")}" stroke-width="${sw("ant_taste")}" />
+          <text x="212" y="158" text-anchor="middle" font-size="8.6" font-weight="900" fill="#831843">${lbl("前2/3")}</text>
+          <text x="212" y="172" text-anchor="middle" font-size="8.6" font-weight="900" fill="#be185d">${lbl("味覚")}</text>
+          <text x="212" y="188" text-anchor="middle" font-size="9.2" font-weight="900" fill="#831843">${lbl("Ⅶ 顔面")}</text>
+        </g>
+
+        <!-- 舌の運動（Ⅻ舌下神経）下部バー -->
+        <g class="tap-part" data-part="motor">
+          <rect x="66" y="232" width="228" height="26" rx="13" fill="#fee2e2" stroke="${hi("motor", "#dc2626")}" stroke-width="${sw("motor")}" />
+          <text x="180" y="249" text-anchor="middle" font-size="9" font-weight="900" fill="#991b1b">${lbl("舌の運動：Ⅻ 舌下神経（麻痺で患側へ偏位！）")}</text>
+        </g>
+      `;
     }
 
-    /**
-     * 同一解答テキストが1バッチ（最大6枚）内に極力重複しないよう最適振り分け
-     */
-    function buildBalancedBatches(list, mode, batchSize = 6) {
-      const shuffled = shuffle(list);
-      const numBatches = Math.ceil(shuffled.length / batchSize);
-      if (numBatches <= 1) return [shuffled];
+    function buildEyeMuscleSvg(selId) {
+      const hi = (id, def) => selId === id ? "#0f172a" : def;
+      const sw = (id) => selId === id ? 2.8 : 1.6;
+      return `
+        <text x="180" y="18" text-anchor="middle" font-size="9.2" font-weight="900" fill="#334155">👀 右眼（正面）の外眼筋と脳神経（SO4・LR6）</text>
+        <text x="34" y="138" text-anchor="middle" font-size="8" font-weight="800" fill="#64748b">外側(耳側)</text>
+        <text x="326" y="138" text-anchor="middle" font-size="8" font-weight="800" fill="#64748b">内側(鼻側)</text>
 
-      const batches = Array.from({ length: numBatches }, () => []);
+        <!-- 眼球 -->
+        <circle cx="180" cy="134" r="46" fill="#ffffff" stroke="#334155" stroke-width="2" />
+        <circle cx="180" cy="134" r="20" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+        <circle cx="180" cy="134" r="9" fill="#0f172a" />
 
-      // 解答テキストごとにグループ化し、出現回数が多いグループから各バッチへ均等分散
-      const groups = new Map();
-      for (const item of shuffled) {
-        const key = getRightText(item, mode);
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(item);
-      }
+        <!-- 上斜筋（Ⅳ滑車：SO4） -->
+        <g class="tap-part" data-part="so">
+          <rect x="230" y="36" width="112" height="32" rx="9" fill="#fef3c7" stroke="${hi("so", "#d97706")}" stroke-width="${sw("so")}" />
+          <text x="286" y="50" text-anchor="middle" font-size="8.8" font-weight="900" fill="#92400e">上斜筋 (SO4)</text>
+          <text x="286" y="62" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b45309">Ⅳ 滑車神経</text>
+          <line x1="230" y1="58" x2="206" y2="96" stroke="#d97706" stroke-width="2.2" />
+        </g>
 
-      const sortedGroups = Array.from(groups.values()).sort((a, b) => b.length - a.length);
+        <!-- 外側直筋（Ⅵ外転：LR6） -->
+        <g class="tap-part" data-part="lr">
+          <rect x="14" y="150" width="102" height="34" rx="9" fill="#fee2e2" stroke="${hi("lr", "#dc2626")}" stroke-width="${sw("lr")}" />
+          <text x="65" y="165" text-anchor="middle" font-size="8.8" font-weight="900" fill="#991b1b">外側直筋 (LR6)</text>
+          <text x="65" y="177" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b91c1c">Ⅵ 外転神経</text>
+          <line x1="116" y1="158" x2="136" y2="144" stroke="#dc2626" stroke-width="2.4" />
+        </g>
 
-      for (const group of sortedGroups) {
-        for (const item of group) {
-          const ans = getRightText(item, mode);
-          // 空きがあるバッチのうち、「同じ解答の出現数が最小」かつ「総枚数が最小」のバッチを選択
-          const candidates = batches
-            .map((b, idx) => ({
-              idx,
-              len: b.length,
-              sameCount: b.filter(x => getRightText(x, mode) === ans).length
-            }))
-            .filter(c => c.len < batchSize)
-            .sort((a, b) => (a.sameCount - b.sameCount) || (a.len - b.len));
+        <!-- 上直筋（Ⅲ動眼） -->
+        <g class="tap-part" data-part="sr">
+          <rect x="122" y="36" width="96" height="30" rx="9" fill="#e0f2fe" stroke="${hi("sr", "#0284c7")}" stroke-width="${sw("sr")}" />
+          <text x="170" y="55" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0c4a6e">上直筋 (Ⅲ動眼)</text>
+          <line x1="174" y1="66" x2="178" y2="88" stroke="#0284c7" stroke-width="2" />
+        </g>
 
-          batches[candidates[0].idx].push(item);
-        }
-      }
+        <!-- 内側直筋（Ⅲ動眼） -->
+        <g class="tap-part" data-part="mr">
+          <rect x="244" y="150" width="102" height="32" rx="9" fill="#e0f2fe" stroke="${hi("mr", "#0284c7")}" stroke-width="${sw("mr")}" />
+          <text x="295" y="170" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0c4a6e">内側直筋 (Ⅲ動眼)</text>
+          <line x1="244" y1="158" x2="224" y2="144" stroke="#0284c7" stroke-width="2" />
+        </g>
 
-      return shuffle(batches.filter(b => b.length > 0));
+        <!-- 下直筋（Ⅲ動眼） -->
+        <g class="tap-part" data-part="ir">
+          <rect x="124" y="206" width="96" height="30" rx="9" fill="#e0f2fe" stroke="${hi("ir", "#0284c7")}" stroke-width="${sw("ir")}" />
+          <text x="172" y="225" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0c4a6e">下直筋 (Ⅲ動眼)</text>
+          <line x1="176" y1="180" x2="174" y2="206" stroke="#0284c7" stroke-width="2" />
+        </g>
+
+        <!-- 下斜筋（Ⅲ動眼） -->
+        <g class="tap-part" data-part="io">
+          <rect x="234" y="206" width="104" height="30" rx="9" fill="#e0f2fe" stroke="${hi("io", "#0284c7")}" stroke-width="${sw("io")}" />
+          <text x="286" y="225" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0c4a6e">下斜筋 (Ⅲ動眼)</text>
+          <line x1="208" y1="174" x2="246" y2="206" stroke="#0284c7" stroke-width="2" />
+        </g>
+
+        <text x="180" y="256" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">※ Ⅲ動眼神経はさらに「上眼瞼挙筋」と「瞳孔括約筋(縮瞳)」も支配！</text>
+      `;
     }
 
-    function startMatchGame(isWeakMode = false) {
+    function renderMiniDiagramView() {
+      const isTongue = miniMode === "tongue";
+      document.getElementById("miniTongueBtn").classList.toggle("active", isTongue);
+      document.getElementById("miniEyeBtn").classList.toggle("active", !isTongue);
+
+      const svg = document.getElementById("miniSvg");
+      svg.innerHTML = isTongue ? buildTongueSvg(selectedTongueId, false, null) : buildEyeMuscleSvg(selectedEyeId);
+      svg.querySelectorAll(".tap-part").forEach(el => {
+        el.onclick = () => {
+          playSound("tap");
+          if (isTongue) selectedTongueId = el.dataset.part;
+          else selectedEyeId = el.dataset.part;
+          renderMiniDiagramView();
+        };
+      });
+
+      const d = isTongue ? TONGUE_PARTS[selectedTongueId] : EYE_MUSCLES[selectedEyeId];
+      document.getElementById("miniDetailCard").innerHTML = `
+        <div class="detail-head"><span class="detail-title">${escapeHtml(d.name)}</span><span class="pill-tag warn">${escapeHtml(d.tag)}</span></div>
+        <div>${escapeHtml(d.desc)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(d.point)}</div>
+      `;
+    }
+
+    /* =========================================================================
+       8. タブ①-4：🎯 図タップクイズ（2コース・全12問）
+       ========================================================================= */
+    function startVQuiz() {
       playSound("tap");
-      lastPlayedType = isWeakMode ? "weak" : "match";
+      lastSession = { tab:"vquiz", courseId:selectedVQuizCourse };
+      if (vqState.hintTimer) clearTimeout(vqState.hintTimer);
+      const src = selectedVQuizCourse === "brod" ? VQUIZ_BROD : VQUIZ_CN;
+      vqState = { courseId:selectedVQuizCourse, questions:shuffle(src), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("vqMiss").textContent = "0";
+      document.getElementById("vqToast").classList.remove("show", "ok-toast");
+      showScreen("vQuizScreen");
+      renderVQuizQ();
+      startTimer("vqTimer");
+    }
 
-      let targetList = [...CRANIAL_NERVES];
-      if (isWeakMode) {
-        const weakIds = getWeakIds();
-        targetList = CRANIAL_NERVES.filter(n => weakIds.includes(n.id));
-        if (targetList.length === 0) {
-          renderStartScreen();
-          return;
-        }
+    function renderVQuizQ(fb = null) {
+      const q = vqState.questions[vqState.index];
+      document.getElementById("vqProgress").textContent = `${vqState.index + 1} / ${vqState.questions.length}`;
+      document.getElementById("vqPrompt").textContent = q.prompt;
+      const svg = document.getElementById("vqSvg");
+      if (q.svg === "brod") {
+        svg.setAttribute("viewBox", "0 0 380 265");
+        svg.innerHTML = buildBrodmannSvg(null, false, true, fb);
+      } else if (q.svg === "cn") {
+        svg.setAttribute("viewBox", "0 0 380 415");
+        svg.innerHTML = buildCnMapSvg(null, true, fb);
+      } else {
+        svg.setAttribute("viewBox", "0 0 360 265");
+        svg.innerHTML = buildTongueSvg(null, true, fb);
       }
+      svg.querySelectorAll(".tap-part").forEach(el => {
+        el.onclick = () => onTapVQuiz(el.dataset.part);
+      });
+    }
 
-      const batches = buildBalancedBatches(targetList, selectedMode, 6);
+    function onTapVQuiz(partId) {
+      if (vqState.isLocked) return;
+      vqState.isLocked = true;
+      const q = vqState.questions[vqState.index];
+      const isOk = partId === q.target;
+      if (isOk) {
+        playSound("ok");
+        renderVQuizQ({ target:q.target, wrong:null });
+        showToast("vqToast", `⭕ 正解！ ${q.hint}`, vqState, true);
+      } else {
+        playSound("ng");
+        vqState.missCount++;
+        document.getElementById("vqMiss").textContent = String(vqState.missCount);
+        vqState.missedList.push(q);
+        renderVQuizQ({ target:q.target, wrong:partId });
+        showToast("vqToast", `❌ 不正解… ${q.hint}`, vqState, false);
+      }
+      setTimeout(() => {
+        vqState.index++;
+        if (vqState.index >= vqState.questions.length) {
+          stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+          const rank = calcRank(vqState.missCount);
+          const isNew = saveRecord(`vquiz_${vqState.courseId}`, elapsedSec, rank);
+          const rate = Math.round(((vqState.questions.length - vqState.missedList.length) / vqState.questions.length) * 100);
+          renderCommonResult({
+            rank, timeSec:elapsedSec, misses:vqState.missCount, isNewRecord:isNew,
+            thirdLabel:"正答率", thirdValue:`${rate}%`,
+            reviewTitle: vqState.missedList.length ? "今回ミスした図タップ問題" : "今回の結果",
+            reviewHtml: vqState.missedList.length
+              ? vqState.missedList.map(m => `<div class="review-item"><div class="review-name">${escapeHtml(m.prompt)}</div><div style="color:var(--muted);">💡 ${escapeHtml(m.hint)}</div></div>`).join("")
+              : `<div class="perfect-box">🎉 全6問パーフェクト！図の位置と機能が完璧に結びついています！</div>`
+          });
+        } else { vqState.isLocked = false; renderVQuizQ(); }
+      }, isOk ? 700 : 1250);
+    }
 
-      matchState = {
-        isWeakMode,
-        playedList: targetList,
-        batches,
-        batchIndex: 0,
-        currentBatch: [],
-        selectedLeft: null,
-        selectedRight: null,
-        matchedInBatch: 0,
-        clearedTotal: 0,
-        missCount: 0,
-        combo: 0,
-        maxCombo: 0,
-        missedSet: new Set(),
-        hintTimer: null
-      };
+    /* =========================================================================
+       9. タブ②：⚡ マッチング ＆ タブ③：🎯 仕分け
+       ========================================================================= */
+    function startMatchGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"match", courseId:selectedMatchCourse, isWeak };
+      let pool = [];
+      if (isWeak) { const st = loadStorage(); pool = MATCH_ITEMS.filter(x => st.weakMatchIds.includes(x.id)); if (!pool.length) { renderStartScreen(); return; } }
+      else if (selectedMatchCourse === "mix") pool = shuffle(MATCH_ITEMS).slice(0, 10);
+      else pool = MATCH_ITEMS.filter(x => x.course === selectedMatchCourse);
 
-      // カラムヘッダー更新
-      document.getElementById("leftColHeader").textContent =
-        selectedMode === "num_name" ? "番号" : "脳神経";
-      const rightHeaderMap = {
-        num_name: "脳神経名",
-        category: "機能区分",
-        foramen: "頭蓋底の通過孔",
-        symptom: "障害症状"
-      };
-      document.getElementById("rightColHeader").textContent = rightHeaderMap[selectedMode];
+      const shuffled = shuffle(pool);
+      const batches = [];
+      for (let i = 0; i < shuffled.length; i += 4) batches.push(shuffled.slice(i, i + 4));
+      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+      matchState = { courseId:selectedMatchCourse, isWeakMode:isWeak, playedList:pool, batches, batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
       document.getElementById("matchCombo").textContent = "0";
-      document.getElementById("hintToast").classList.remove("show");
-
-      showScreen("matchPlayScreen");
-
-      stopTimer();
-      startTime = performance.now();
-      elapsedSec = 0;
-      document.getElementById("matchTimer").textContent = "0.0";
-      timerInterval = setInterval(() => {
-        elapsedSec = (performance.now() - startTime) / 1000;
-        document.getElementById("matchTimer").textContent = elapsedSec.toFixed(1);
-      }, 100);
-
-      loadMatchBatch(0);
+      document.getElementById("matchHintToast").classList.remove("show");
+      showScreen("matchPlayScreen"); startTimer("matchTimer"); loadMatchBatch(0);
     }
 
     function loadMatchBatch(idx) {
-      matchState.batchIndex = idx;
-      matchState.currentBatch = matchState.batches[idx];
-      matchState.matchedInBatch = 0;
-      matchState.selectedLeft = null;
-      matchState.selectedRight = null;
-
-      updateMatchRemaining();
-      renderMatchBoard();
-    }
-
-    function updateMatchRemaining() {
-      const rem = matchState.playedList.length - matchState.clearedTotal;
-      document.getElementById("matchRemaining").textContent = String(rem);
-    }
-
-    function renderMatchBoard() {
-      const leftCol = document.getElementById("leftCol");
-      const rightCol = document.getElementById("rightCol");
-      leftCol.innerHTML = "";
-      rightCol.innerHTML = "";
-
-      shuffle(matchState.currentBatch).forEach(n => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.textContent = getLeftText(n, selectedMode);
-        card.dataset.answer = getRightText(n, selectedMode);
-        card.onclick = () => selectMatchCard("left", card, n);
-        leftCol.appendChild(card);
+      matchState.batchIndex = idx; matchState.currentBatch = matchState.batches[idx];
+      matchState.matchedInBatch = 0; matchState.selectedLeft = null; matchState.selectedRight = null;
+      document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+      const lCol = document.getElementById("matchLeftCol"), rCol = document.getElementById("matchRightCol");
+      lCol.innerHTML = ""; rCol.innerHTML = "";
+      shuffle(matchState.currentBatch).forEach(it => {
+        const c = document.createElement("div"); c.className = "match-card"; c.textContent = it.left;
+        c.onclick = () => selectMatchCard("left", c, it); lCol.appendChild(c);
       });
-
-      shuffle(matchState.currentBatch).forEach(n => {
-        const card = document.createElement("div");
-        card.className = "card answer-card";
-        card.textContent = getRightText(n, selectedMode);
-        card.dataset.answer = getRightText(n, selectedMode);
-        card.onclick = () => selectMatchCard("right", card, n);
-        rightCol.appendChild(card);
+      shuffle(matchState.currentBatch).forEach(it => {
+        const c = document.createElement("div"); c.className = "match-card answer-card"; c.textContent = it.right;
+        c.onclick = () => selectMatchCard("right", c, it); rCol.appendChild(c);
       });
     }
 
-    function selectMatchCard(side, el, nerve) {
+    function selectMatchCard(side, el, item) {
       if (el.classList.contains("correct")) return;
       playSound("tap");
-
-      if (side === "left") {
-        if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected");
-        matchState.selectedLeft = { el, nerve };
-        el.classList.add("selected");
-      } else {
-        if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected");
-        matchState.selectedRight = { el, nerve };
-        el.classList.add("selected");
-      }
-
+      if (side === "left") { if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected"); matchState.selectedLeft = { el, item }; el.classList.add("selected"); }
+      else { if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected"); matchState.selectedRight = { el, item }; el.classList.add("selected"); }
       if (matchState.selectedLeft && matchState.selectedRight) {
-        checkMatchPair();
+        const l = matchState.selectedLeft, r = matchState.selectedRight;
+        matchState.selectedLeft = null; matchState.selectedRight = null;
+        if (l.item.id === r.item.id) {
+          playSound("ok"); l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("correct"); r.el.classList.add("correct");
+          matchState.combo++; if (matchState.combo > matchState.maxCombo) matchState.maxCombo = matchState.combo;
+          document.getElementById("matchCombo").textContent = String(matchState.combo);
+          if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) removeWeak("weakMatchIds", l.item.id);
+          matchState.matchedInBatch++; matchState.clearedTotal++;
+          document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+          if (matchState.matchedInBatch === matchState.currentBatch.length) {
+            setTimeout(() => { if (matchState.batchIndex + 1 < matchState.batches.length) loadMatchBatch(matchState.batchIndex + 1); else finishMatchGame(); }, 280);
+          }
+        } else {
+          playSound("ng"); matchState.missCount++; matchState.combo = 0; document.getElementById("matchCombo").textContent = "0";
+          matchState.missedSet.add(l.item.id); addWeak("weakMatchIds", l.item.id);
+          l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("wrong"); r.el.classList.add("wrong");
+          setTimeout(() => { l.el.classList.remove("wrong"); r.el.classList.remove("wrong"); }, 360);
+          showToast("matchHintToast", `💡 ${l.item.left}：${l.item.hint}`, matchState, false);
+        }
       }
-    }
-
-    function checkMatchPair() {
-      const l = matchState.selectedLeft;
-      const r = matchState.selectedRight;
-      matchState.selectedLeft = null;
-      matchState.selectedRight = null;
-
-      // 解答テキストの一致で判定（同一通過孔・区分が同じバッチにあっても正しく成立）
-      const isCorrect = l.el.dataset.answer === r.el.dataset.answer;
-
-      if (isCorrect) {
-        playSound("ok");
-        l.el.classList.remove("selected");
-        r.el.classList.remove("selected");
-        l.el.classList.add("correct");
-        r.el.classList.add("correct");
-
-        matchState.combo++;
-        if (matchState.combo > matchState.maxCombo) {
-          matchState.maxCombo = matchState.combo;
-        }
-        document.getElementById("matchCombo").textContent = String(matchState.combo);
-
-        // 弱点復習モードで今回ノーミス正解なら解除
-        if (matchState.isWeakMode && !matchState.missedSet.has(l.nerve.id)) {
-          removeWeakId(l.nerve.id);
-        }
-
-        matchState.matchedInBatch++;
-        matchState.clearedTotal++;
-        updateMatchRemaining();
-
-        if (matchState.matchedInBatch === matchState.currentBatch.length) {
-          setTimeout(() => {
-            if (matchState.batchIndex + 1 < matchState.batches.length) {
-              loadMatchBatch(matchState.batchIndex + 1);
-            } else {
-              finishMatchGame();
-            }
-          }, 320);
-        }
-      } else {
-        playSound("ng");
-        matchState.missCount++;
-        matchState.combo = 0;
-        document.getElementById("matchCombo").textContent = "0";
-
-        matchState.missedSet.add(l.nerve.id);
-        addWeakId(l.nerve.id);
-
-        l.el.classList.remove("selected");
-        r.el.classList.remove("selected");
-        l.el.classList.add("wrong");
-        r.el.classList.add("wrong");
-
-        setTimeout(() => {
-          l.el.classList.remove("wrong");
-          r.el.classList.remove("wrong");
-        }, 380);
-
-        showMatchHint(`💡 ${l.nerve.num} ${l.nerve.name}：${l.nerve.hint}`);
-      }
-    }
-
-    function showMatchHint(text) {
-      const toast = document.getElementById("hintToast");
-      toast.textContent = text;
-      toast.classList.add("show");
-      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
-      matchState.hintTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3500);
     }
 
     function finishMatchGame() {
-      stopTimer();
-      elapsedSec = (performance.now() - startTime) / 1000;
-      playSound("clear");
-
-      let isNewRecord = false;
-      if (!matchState.isWeakMode) {
-        isNewRecord = updateBestTime(`match_${selectedMode}`, elapsedSec);
-      }
-
-      const missedList = matchState.playedList.filter(n => matchState.missedSet.has(n.id));
-      renderResultScreen({
-        timeSec: elapsedSec,
-        misses: matchState.missCount,
-        isNewRecord,
-        thirdLabel: "最大連続",
-        thirdValue: `${matchState.maxCombo}回`,
-        missedList,
-        topicPool: missedList.length > 0 ? missedList : matchState.playedList
+      stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+      const rank = calcRank(matchState.missCount);
+      const isNew = !matchState.isWeakMode ? saveRecord(`match_${matchState.courseId}`, elapsedSec, rank) : false;
+      const missed = matchState.playedList.filter(it => matchState.missedSet.has(it.id));
+      renderCommonResult({
+        rank, timeSec:elapsedSec, misses:matchState.missCount, isNewRecord:isNew,
+        thirdLabel:"最大連続", thirdValue:`${matchState.maxCombo}回`,
+        reviewTitle: missed.length ? "今回ミスした項目（弱点リストに登録済み）" : "今回の結果",
+        reviewHtml: missed.length
+          ? missed.map(it => `<div class="review-item"><div class="review-name">${escapeHtml(it.left)}</div><div><strong>正解：</strong>${escapeHtml(it.right)}</div><div style="color:var(--muted);">💡 ${escapeHtml(it.hint)}</div></div>`).join("")
+          : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
       });
     }
 
-    /**
-     * =========================================================================
-     * 6. タブ②：特徴別 集めチャレンジ（全4問連続クリア）
-     * =========================================================================
-     */
-    function startCollectGame() {
-      playSound("tap");
-      lastPlayedType = "collect";
+    function startSortGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"sort", courseId:selectedSortCourse, isWeak };
+      const isComp = selectedSortCourse === "comp";
+      const src = isComp ? SORT_COMP : SORT_TRICK;
+      const field = isComp ? "weakSortCompIds" : "weakSortTrickIds";
+      let pool = [...src];
+      if (isWeak) { const st = loadStorage(); pool = src.filter(q => st[field].includes(q.id)); if (!pool.length) { renderStartScreen(); return; } }
+      if (sortState.hintTimer) clearTimeout(sortState.hintTimer);
+      sortState = { courseId:selectedSortCourse, isWeakMode:isWeak, weakField:field, questions:shuffle(pool), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("sortMiss").textContent = "0";
+      document.getElementById("sortHintToast").classList.remove("show", "ok-toast");
 
-      collectState = {
-        qIndex: 0,
-        cards: [],
-        selectedIds: new Set(),
-        retryCount: 0,
-        missedSet: new Set(),
-        isLocked: false
-      };
-
-      document.getElementById("collectMiss").textContent = "0";
-      showScreen("collectPlayScreen");
-
-      stopTimer();
-      startTime = performance.now();
-      elapsedSec = 0;
-      document.getElementById("collectTimer").textContent = "0.0";
-      timerInterval = setInterval(() => {
-        elapsedSec = (performance.now() - startTime) / 1000;
-        document.getElementById("collectTimer").textContent = elapsedSec.toFixed(1);
-      }, 100);
-
-      loadCollectQuestion(0);
-    }
-
-    function loadCollectQuestion(qIdx) {
-      collectState.qIndex = qIdx;
-      collectState.selectedIds = new Set();
-      collectState.isLocked = false;
-
-      const q = COLLECT_QUESTIONS[qIdx];
-      const correctCards = CRANIAL_NERVES.filter(n => q.correctIds.includes(n.id));
-      const dummyCount = q.totalCards - q.need;
-      const dummyCards = shuffle(
-        CRANIAL_NERVES.filter(n => !q.correctIds.includes(n.id))
-      ).slice(0, dummyCount);
-
-      collectState.cards = shuffle([...correctCards, ...dummyCards]);
-
-      document.getElementById("collectProgress").textContent = `第${qIdx + 1}問 / 全${COLLECT_QUESTIONS.length}問`;
-      document.getElementById("collectQuestionTitle").innerHTML =
-        `<span class="challenge-highlight">「${q.title}」</span><br>を${q.need}つ選べ！`;
-      document.getElementById("collectSelectCount").textContent = `選択中: 0 / ${q.need}`;
-
-      const fb = document.getElementById("collectFeedback");
-      fb.className = "collect-feedback";
-      fb.textContent = "";
-
-      renderCollectCards();
-    }
-
-    function renderCollectCards() {
-      const grid = document.getElementById("collectGrid");
-      grid.innerHTML = "";
-
-      collectState.cards.forEach(n => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "collect-card" + (collectState.selectedIds.has(n.id) ? " selected" : "");
-        btn.dataset.id = n.id;
-        btn.textContent = `${n.num} ${n.name}`;
-        btn.onclick = () => onTapCollectCard(n);
-        grid.appendChild(btn);
-      });
-    }
-
-    function onTapCollectCard(nerve) {
-      if (collectState.isLocked) return;
-      const q = COLLECT_QUESTIONS[collectState.qIndex];
-
-      if (collectState.selectedIds.has(nerve.id)) {
-        // 必要数未満なら再タップで解除
-        playSound("tap");
-        collectState.selectedIds.delete(nerve.id);
+      const wrap = document.getElementById("sortChoiceWrap");
+      document.getElementById("sortKeyGuide").style.display = isComp ? "none" : "block";
+      if (isComp) {
+        wrap.className = "choice-row-3";
+        wrap.innerHTML = `
+          <button class="choice-btn btn-sens" type="button" data-ans="感覚"><span class="choice-main">🔵 感覚のみ</span><span class="choice-sub">Ⅰ・Ⅱ・Ⅷ</span></button>
+          <button class="choice-btn btn-mot"  type="button" data-ans="運動"><span class="choice-main">🔴 運動のみ</span><span class="choice-sub">Ⅲ・Ⅳ・Ⅵ・Ⅺ・Ⅻ</span></button>
+          <button class="choice-btn btn-mix"  type="button" data-ans="混合"><span class="choice-main">🟢 混合</span><span class="choice-sub">Ⅴ・Ⅶ・Ⅸ・Ⅹ</span></button>`;
       } else {
-        if (collectState.selectedIds.size >= q.need) return;
-        playSound("tap");
-        collectState.selectedIds.add(nerve.id);
+        wrap.className = "choice-row-2";
+        wrap.innerHTML = `
+          <button class="choice-btn btn-true"  type="button" data-ans="true"><span class="choice-main">⭕ 正しい</span><span class="choice-sub">← キー</span></button>
+          <button class="choice-btn btn-false" type="button" data-ans="false"><span class="choice-main">❌ 誤り</span><span class="choice-sub">→ キー</span></button>`;
       }
-
-      document.getElementById("collectSelectCount").textContent =
-        `選択中: ${collectState.selectedIds.size} / ${q.need}`;
-      renderCollectCards();
-
-      if (collectState.selectedIds.size === q.need) {
-        judgeCollectQuestion();
-      }
+      wrap.querySelectorAll("button").forEach(b => { b.onclick = () => handleSortAnswer(b.dataset.ans); });
+      showScreen("sortPlayScreen"); renderSortQ(); startTimer("sortTimer");
     }
 
-    function judgeCollectQuestion() {
-      collectState.isLocked = true;
-      const q = COLLECT_QUESTIONS[collectState.qIndex];
-      const chosen = collectState.cards.filter(n => collectState.selectedIds.has(n.id));
-      const wrongs = chosen.filter(n => !q.correctIds.includes(n.id));
+    function renderSortQ() {
+      const q = sortState.questions[sortState.index];
+      document.getElementById("sortProgress").textContent = `${sortState.index + 1} / ${sortState.questions.length}`;
+      document.getElementById("sortProgressBar").style.width = `${Math.round((sortState.index / sortState.questions.length) * 100)}%`;
+      document.getElementById("sortCatPill").textContent = q.cat;
+      document.getElementById("sortPromptText").textContent = q.text;
+      document.getElementById("sortPromptCard").classList.remove("flash-ok", "flash-ng");
+    }
 
-      const cardEls = document.querySelectorAll("#collectGrid .collect-card");
-      const fb = document.getElementById("collectFeedback");
-
-      if (wrongs.length === 0) {
-        // 正解！
-        playSound("ok");
-        cardEls.forEach(el => {
-          if (collectState.selectedIds.has(el.dataset.id)) {
-            el.classList.remove("selected");
-            el.classList.add("correct");
-          }
-        });
-        fb.className = "collect-feedback show-ok";
-        fb.textContent = `⭕ 正解！${q.mnemonic}`;
-
-        setTimeout(() => {
-          if (collectState.qIndex + 1 >= COLLECT_QUESTIONS.length) {
-            finishCollectGame();
-          } else {
-            loadCollectQuestion(collectState.qIndex + 1);
-          }
-        }, 900);
+    function handleSortAnswer(val) {
+      if (sortState.isLocked) return;
+      sortState.isLocked = true;
+      const q = sortState.questions[sortState.index];
+      const expected = String(q.answer);
+      const card = document.getElementById("sortPromptCard");
+      if (val === expected) {
+        playSound("ok"); card.classList.add("flash-ok");
+        if (sortState.isWeakMode) removeWeak(sortState.weakField, q.id);
+        showToast("sortHintToast", `⭕ 正解！ ${q.hint}`, sortState, true);
+        setTimeout(advanceSortQ, 380);
       } else {
-        // 不正解：ダミーと語呂合わせヒントを2.2秒表示して第1問からやり直し
-        playSound("ng");
-        collectState.retryCount++;
-        document.getElementById("collectMiss").textContent = String(collectState.retryCount);
-
-        wrongs.forEach(w => {
-          collectState.missedSet.add(w.id);
-          addWeakId(w.id);
-        });
-
-        cardEls.forEach(el => {
-          if (collectState.selectedIds.has(el.dataset.id)) {
-            el.classList.remove("selected");
-            const isWrong = wrongs.some(w => w.id === el.dataset.id);
-            el.classList.add(isWrong ? "wrong" : "correct");
-          }
-        });
-
-        const wrongNames = wrongs.map(w => `${w.num}${w.name}`).join("・");
-        fb.className = "collect-feedback show-ng";
-        fb.textContent = `❌ 不正解！ダミー：${wrongNames}。${q.mnemonic}（第1問からやり直し！）`;
-
-        setTimeout(() => {
-          loadCollectQuestion(0);
-        }, 2200);
+        playSound("ng"); card.classList.add("flash-ng");
+        sortState.missCount++; document.getElementById("sortMiss").textContent = String(sortState.missCount);
+        sortState.missedList.push(q); addWeak(sortState.weakField, q.id);
+        const ansTxt = sortState.courseId === "comp" ? `${expected}神経` : (q.answer ? "⭕ 正しい" : "❌ 誤り");
+        showToast("sortHintToast", `❌ 正解は【${ansTxt}】！ ${q.hint}`, sortState, false);
+        setTimeout(advanceSortQ, 680);
       }
     }
 
-    function finishCollectGame() {
-      stopTimer();
-      elapsedSec = (performance.now() - startTime) / 1000;
-      playSound("clear");
+    function advanceSortQ() {
+      sortState.index++;
+      if (sortState.index >= sortState.questions.length) {
+        document.getElementById("sortProgressBar").style.width = "100%";
+        stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+        const rank = calcRank(sortState.missCount);
+        const isNew = !sortState.isWeakMode ? saveRecord(`sort_${sortState.courseId}`, elapsedSec, rank) : false;
+        const rate = Math.round(((sortState.questions.length - sortState.missedList.length) / sortState.questions.length) * 100);
+        renderCommonResult({
+          rank, timeSec:elapsedSec, misses:sortState.missCount, isNewRecord:isNew,
+          thirdLabel:"正答率", thirdValue:`${rate}%`,
+          reviewTitle: sortState.missedList.length ? "今回ミスした項目（弱点リストに登録済み）" : "今回の結果",
+          reviewHtml: sortState.missedList.length
+            ? sortState.missedList.map(q => `<div class="review-item"><div class="review-name">${escapeHtml(q.text)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.hint)}</div></div>`).join("")
+            : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+        });
+      } else { renderSortQ(); sortState.isLocked = false; }
+    }
 
-      const isNewRecord = updateBestTime("collect_4q", elapsedSec);
-      const missedList = CRANIAL_NERVES.filter(n => collectState.missedSet.has(n.id));
-
-      renderResultScreen({
-        timeSec: elapsedSec,
-        misses: collectState.retryCount,
-        isNewRecord,
-        thirdLabel: "やり直し回数",
-        thirdValue: `${collectState.retryCount}回`,
-        missedList,
-        topicPool: missedList.length > 0 ? missedList : CRANIAL_NERVES
+    /* =========================================================================
+       10. トップ画面・まとめ図鑑・共通リザルト
+       ========================================================================= */
+    function renderCourseButtons(elId, courses, selId, prefix, onSel) {
+      const st = loadStorage(), el = document.getElementById(elId); el.innerHTML = "";
+      courses.forEach(c => {
+        const rec = st.records[`${prefix}_${c.id}`];
+        const btn = document.createElement("button"); btn.type = "button";
+        btn.className = "select-btn" + (selId === c.id ? " selected" : "");
+        btn.innerHTML = `<div class="select-btn-left"><span>${escapeHtml(c.label)}</span><span class="sub">${escapeHtml(c.sub)}</span></div>
+          <span class="record-pill ${rec ? "has-record" : ""}">${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}</span>`;
+        btn.onclick = () => { playSound("tap"); onSel(c.id); renderStartScreen(); };
+        el.appendChild(btn);
       });
     }
 
-    /**
-     * =========================================================================
-     * 7. 共通リザルト画面
-     * =========================================================================
-     */
-    function renderResultScreen({ timeSec, misses, isNewRecord, thirdLabel, thirdValue, missedList, topicPool }) {
-      let rank = "B";
-      let subText = "粘り強くクリア！ミスした脳神経を復習してリベンジしよう！";
-      if (misses === 0) {
-        rank = "S";
-        subText = "パーフェクト！脳神経12対がしっかり頭に入っています！";
-      } else if (misses <= 2) {
-        rank = "A";
-        subText = "素晴らしい！あと少しでパーフェクトクリアです！";
+    function renderStartScreen() {
+      ["visual","match","sort","summary"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
+        document.getElementById(`panel${cap}`).classList.toggle("active", activeTab === t);
+      });
+
+      const st = loadStorage();
+      document.getElementById("subBrodBtn").classList.toggle("active", visualSub === "brod");
+      document.getElementById("subCnBtn").classList.toggle("active", visualSub === "cn");
+      document.getElementById("subMiniBtn").classList.toggle("active", visualSub === "mini");
+      document.getElementById("subQuizBtn").classList.toggle("active", visualSub === "quiz");
+
+      document.getElementById("brodmannView").style.display    = visualSub === "brod" ? "flex" : "none";
+      document.getElementById("cnMapView").style.display       = visualSub === "cn"   ? "flex" : "none";
+      document.getElementById("miniDiagramView").style.display = visualSub === "mini" ? "flex" : "none";
+      document.getElementById("vQuizIntroView").style.display  = visualSub === "quiz" ? "flex" : "none";
+
+      if (activeTab === "visual") {
+        if (visualSub === "brod") renderBrodmannView();
+        else if (visualSub === "cn") renderCnMapView();
+        else if (visualSub === "mini") renderMiniDiagramView();
+        else {
+          renderCourseButtons("vQuizCourseList", VQUIZ_COURSES, selectedVQuizCourse, "vquiz", id => { selectedVQuizCourse = id; });
+          const r = st.records[`vquiz_${selectedVQuizCourse}`];
+          document.getElementById("vQuizBestText").textContent = r ? `最高記録：ランク ${r.bestRank} ／ ${r.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+        }
       }
 
+      renderCourseButtons("matchCourseList", MATCH_COURSES, selectedMatchCourse, "match", id => { selectedMatchCourse = id; });
+      const wm = st.weakMatchIds.filter(id => MATCH_ITEMS.some(x => x.id === id));
+      document.getElementById("weakMatchBtn").style.display = wm.length ? "block" : "none";
+      document.getElementById("weakMatchCount").textContent = String(wm.length);
+      const mr = st.records[`match_${selectedMatchCourse}`];
+      document.getElementById("matchBestText").textContent = mr ? `最高記録：ランク ${mr.bestRank} ／ ${mr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      renderCourseButtons("sortCourseList", SORT_COURSES, selectedSortCourse, "sort", id => { selectedSortCourse = id; });
+      const sField = selectedSortCourse === "comp" ? "weakSortCompIds" : "weakSortTrickIds";
+      const ws = st[sField] || [];
+      document.getElementById("weakSortBtn").style.display = ws.length ? "block" : "none";
+      document.getElementById("weakSortCount").textContent = String(ws.length);
+      const sr = st.records[`sort_${selectedSortCourse}`];
+      document.getElementById("sortBestText").textContent = sr ? `最高記録：ランク ${sr.bestRank} ／ ${sr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      if (activeTab === "summary") { renderSummaryTables(); renderSummaryFilters(); renderCheatList(); renderSummaryTopics(); }
+    }
+
+    function renderSummaryTables() {
+      const cnTb = document.getElementById("cnSummaryTableBody");
+      if (!cnTb.dataset.done) {
+        cnTb.dataset.done = "1";
+        cnTb.innerHTML = CN_DATA.map(c => `<tr><td class="cell-head">${c.num} ${escapeHtml(c.name)}</td><td>${escapeHtml(c.origin)}</td><td>${escapeHtml(c.type)}</td><td>${c.para ? "⭕ あり" : "—"}</td><td>${escapeHtml(c.func)}（${escapeHtml(c.hole)}）</td></tr>`).join("");
+      }
+      const brTb = document.getElementById("brodSummaryTableBody");
+      if (!brTb.dataset.done) {
+        brTb.dataset.done = "1";
+        brTb.innerHTML = BRODMANN_DATA.map(b => `<tr><td class="cell-head">${escapeHtml(b.num)}</td><td>${escapeHtml(b.name)}（${escapeHtml(b.lobe)}）</td><td>${escapeHtml(b.func)}</td><td>${escapeHtml(b.symptom)}</td></tr>`).join("");
+      }
+    }
+
+    function renderSummaryFilters() {
+      const cats = ["すべて", "12脳神経×作用", "起始＆通過孔", "ブロードマン領野"];
+      const el = document.getElementById("summaryFilters"); el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "filter-chip" + (summaryFilter === c ? " active" : ""); b.textContent = c;
+        b.onclick = () => { playSound("tap"); summaryFilter = c; renderSummaryFilters(); renderCheatList(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderCheatList() {
+      const kw = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+      const list = MATCH_ITEMS.filter(it => (summaryFilter === "すべて" || it.cat === summaryFilter) && (!kw || `${it.left} ${it.right} ${it.hint}`.toLowerCase().includes(kw)));
+      document.getElementById("summaryCountText").textContent = `${list.length}項目`;
+      document.getElementById("cheatList").innerHTML = list.length
+        ? list.map(it => `<div class="cheat-item"><div class="cheat-head"><span class="cheat-name">${escapeHtml(it.left)}</span><span class="cat-tag">${escapeHtml(it.cat)}</span></div><div>${escapeHtml(it.right)}</div><div style="color:var(--muted); font-size:0.73rem;">💡 ${escapeHtml(it.hint)}</div></div>`).join("")
+        : `<div style="text-align:center; padding:14px; color:var(--muted); font-size:0.8rem;">該当項目なし</div>`;
+    }
+
+    function renderSummaryTopics() {
+      const wrap = document.getElementById("summaryGroupTopics");
+      if (wrap.dataset.done === "1") return;
+      wrap.dataset.done = "1";
+      wrap.innerHTML = GROUP_TOPICS.map((t, i) => `<div class="group-card"><div class="group-q">お題${i+1}：${escapeHtml(t.q)}</div><button class="toggle-answer-btn" type="button" data-i="${i}">解答を見る</button><div id="gAns${i}" class="group-ans">${t.a}</div></div>`).join("");
+      wrap.querySelectorAll(".toggle-answer-btn").forEach(b => { b.onclick = () => { playSound("tap"); document.getElementById(`gAns${b.dataset.i}`).classList.toggle("open"); }; });
+    }
+
+    function showToast(id, text, st, isOk) {
+      const el = document.getElementById(id); el.textContent = text;
+      el.className = `hint-toast show${isOk ? " ok-toast" : ""}`;
+      if (st.hintTimer) clearTimeout(st.hintTimer);
+      st.hintTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function renderCommonResult({ rank, timeSec, misses, isNewRecord, thirdLabel, thirdValue, reviewTitle, reviewHtml }) {
       document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
-      const rankEl = document.getElementById("rankBadge");
-      rankEl.textContent = rank;
-      rankEl.className = `rank-badge ${rank}`;
-
-      document.getElementById("resultSub").textContent = subText;
+      const rEl = document.getElementById("rankBadge"); rEl.textContent = rank; rEl.className = `rank-badge ${rank}`;
+      document.getElementById("resultSub").textContent = rank === "S" ? "パーフェクト！脳神経と機能局在が完璧です！" : (rank === "A" ? "素晴らしい！あと少しでSランク！" : "解説を見直してリベンジしよう！");
       document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
       document.getElementById("finalMiss").textContent = `${misses}回`;
       document.getElementById("finalThirdLabel").textContent = thirdLabel;
       document.getElementById("finalThirdValue").textContent = thirdValue;
-
-      // グループ学習「ひとこと解説お題」
-      const topic = topicPool[Math.floor(Math.random() * topicPool.length)];
-      document.getElementById("topicTarget").textContent = `お題：${topic.num} ${topic.name}`;
-      const topicAns = document.getElementById("topicAnswer");
-      topicAns.classList.remove("open");
-      topicAns.innerHTML = `
-        <div><strong>区分：</strong>${topic.category}</div>
-        <div><strong>通過孔：</strong>${topic.foramen}</div>
-        <div><strong>主な機能：</strong>${topic.func}</div>
-        <div><strong>障害症状：</strong>${topic.symptom}</div>
-        <div style="margin-top:4px; color:var(--primary);"><strong>💡 ヒント：</strong>${topic.hint}</div>
-      `;
-
-      // 今回ミスした脳神経の完全復習リスト
-      const missTitle = document.getElementById("missSectionTitle");
-      const missListEl = document.getElementById("missList");
-      if (missedList.length > 0) {
-        missTitle.textContent = "今回ミスした脳神経（弱点リストに登録済み）";
-        missListEl.innerHTML = missedList.map(n => `
-          <div class="miss-item">
-            <div class="miss-name">${n.num} ${n.name}（${n.category}）</div>
-            <div><strong>通過孔：</strong>${n.foramen}</div>
-            <div><strong>機能：</strong>${n.func}</div>
-            <div><strong>障害症状：</strong>${n.symptom}</div>
-            <div style="color:var(--muted); margin-top:2px;">💡 ${n.hint}</div>
-          </div>
-        `).join("");
-      } else {
-        missTitle.textContent = "今回の結果";
-        missListEl.innerHTML = `<div class="perfect-box">🎉 ミスなしパーフェクト！この調子で次のモードにも挑戦しよう！</div>`;
-      }
-
+      document.getElementById("reviewSectionTitle").textContent = reviewTitle;
+      document.getElementById("reviewList").innerHTML = reviewHtml;
       showScreen("resultScreen");
     }
 
-    /**
-     * =========================================================================
-     * 8. イベント登録・初期化
-     * =========================================================================
-     */
-    document.getElementById("soundToggle").onclick = (e) => {
-      soundOn = !soundOn;
-      e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF";
-      if (soundOn) playSound("tap");
-    };
+    /* =========================================================================
+       11. イベントリスナー登録・初期化
+       ========================================================================= */
+    document.getElementById("soundToggle").onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF"; if (soundOn) playSound("tap"); };
 
-    document.getElementById("tabMatchBtn").onclick = () => {
-      playSound("tap");
-      activeTab = "match";
-      renderStartScreen();
-    };
+    document.getElementById("tabVisualBtn").onclick  = () => { playSound("tap"); activeTab = "visual";  renderStartScreen(); };
+    document.getElementById("tabMatchBtn").onclick   = () => { playSound("tap"); activeTab = "match";   renderStartScreen(); };
+    document.getElementById("tabSortBtn").onclick    = () => { playSound("tap"); activeTab = "sort";    renderStartScreen(); };
+    document.getElementById("tabSummaryBtn").onclick = () => { playSound("tap"); activeTab = "summary"; renderStartScreen(); };
 
-    document.getElementById("tabCollectBtn").onclick = () => {
-      playSound("tap");
-      activeTab = "collect";
-      renderStartScreen();
-    };
+    document.getElementById("subBrodBtn").onclick = () => { playSound("tap"); visualSub = "brod"; renderStartScreen(); };
+    document.getElementById("subCnBtn").onclick   = () => { playSound("tap"); visualSub = "cn";   renderStartScreen(); };
+    document.getElementById("subMiniBtn").onclick = () => { playSound("tap"); visualSub = "mini"; renderStartScreen(); };
+    document.getElementById("subQuizBtn").onclick = () => { playSound("tap"); visualSub = "quiz"; renderStartScreen(); };
 
-    document.getElementById("tabSummaryBtn").onclick = () => {
-      playSound("tap");
-      activeTab = "summary";
-      renderStartScreen();
-    };
+    document.getElementById("brodNumToggle").onclick = () => { playSound("tap"); showBrodNums = !showBrodNums; renderBrodmannView(); };
+    document.getElementById("miniTongueBtn").onclick = () => { playSound("tap"); miniMode = "tongue"; renderMiniDiagramView(); };
+    document.getElementById("miniEyeBtn").onclick    = () => { playSound("tap"); miniMode = "eye";    renderMiniDiagramView(); };
 
-    document.querySelectorAll(".match-mode-btn").forEach(btn => {
-      btn.onclick = () => {
-        playSound("tap");
-        document.querySelectorAll(".match-mode-btn").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        selectedMode = btn.dataset.mode;
-        renderStartScreen();
-      };
+    document.getElementById("startVQuizBtn").onclick = startVQuiz;
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakMatchBtn").onclick  = () => startMatchGame(true);
+    document.getElementById("startSortBtn").onclick  = () => startSortGame(false);
+    document.getElementById("weakSortBtn").onclick   = () => startSortGame(true);
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("sortPlayScreen").classList.contains("active")) return;
+      if (sortState.courseId === "trick") {
+        if (e.key === "ArrowLeft") { e.preventDefault(); handleSortAnswer("true"); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); handleSortAnswer("false"); }
+      }
     });
 
-    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
-    document.getElementById("weakBtn").onclick = () => startMatchGame(true);
-    document.getElementById("startCollectBtn").onclick = () => startCollectGame();
+    document.getElementById("summarySearch").addEventListener("input", renderCheatList);
 
-    document.getElementById("quitMatchBtn").onclick = () => {
-      stopTimer();
-      playSound("tap");
-      renderStartScreen();
-      showScreen("startScreen");
-    };
-
-    document.getElementById("quitCollectBtn").onclick = () => {
-      stopTimer();
-      playSound("tap");
-      renderStartScreen();
-      showScreen("startScreen");
-    };
-
-    document.getElementById("toggleTopicAnswer").onclick = () => {
-      playSound("tap");
-      document.getElementById("topicAnswer").classList.toggle("open");
-    };
+    const backHome = () => { stopTimer(); playSound("tap"); renderStartScreen(); showScreen("startScreen"); };
+    document.getElementById("quitVqBtn").onclick = backHome;
+    document.getElementById("quitMatchBtn").onclick = backHome;
+    document.getElementById("quitSortBtn").onclick = backHome;
+    document.getElementById("backHomeBtn").onclick = backHome;
 
     document.getElementById("retryBtn").onclick = () => {
-      if (lastPlayedType === "collect") {
-        startCollectGame();
-      } else if (lastPlayedType === "weak") {
-        if (getWeakIds().length === 0) {
-          renderStartScreen();
-          showScreen("startScreen");
-        } else {
-          startMatchGame(true);
-        }
-      } else {
-        startMatchGame(false);
-      }
+      if (!lastSession) { backHome(); return; }
+      if (lastSession.tab === "vquiz") { selectedVQuizCourse = lastSession.courseId; startVQuiz(); }
+      else if (lastSession.tab === "match") { selectedMatchCourse = lastSession.courseId; startMatchGame(lastSession.isWeak); }
+      else { selectedSortCourse = lastSession.courseId; startSortGame(lastSession.isWeak); }
     };
 
-    document.getElementById("backHomeBtn").onclick = () => {
-      playSound("tap");
-      renderStartScreen();
-      showScreen("startScreen");
-    };
-
-    // 初期描画
-    renderCheatSheet();
     renderStartScreen();
   </script>
 </body>
